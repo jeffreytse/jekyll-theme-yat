@@ -11,7 +11,16 @@ The project follows gitflow:
 - `develop` is where work is merged. Branch from it (`feature/<name>` for a
   feature or a fix) and open your pull request against `develop`.
 - `master` holds the released theme, and the live demo is deployed from it.
-  It changes only when a release is made.
+  It changes only when a release is made, or for a hotfix.
+- A hotfix for a released version is branched from `master`
+  (`hotfix/<name>`), merged into `master` by pull request and released
+  (see [Releasing](#releasing), from step 2); the release merges it back into
+  `develop`.
+
+With [git-flow](https://github.com/nvie/gitflow) installed, `git flow init -d`
+sets these names up (then `git config gitflow.prefix.versiontag v`), and
+`git flow feature start <name>` starts a feature branch from `develop`.
+Finish features with a pull request rather than `git flow feature finish`.
 
 ## Commit messages
 
@@ -21,8 +30,10 @@ Commit messages and pull request titles follow
 you type` or `fix: keep the post nav on one line`. The types are `feat`,
 `fix`, `perf`, `revert`, `docs`, `ci`, `test`, `refactor`, `style`, `build`
 and `chore`; add `!` (or a `BREAKING CHANGE:` footer) for a breaking change.
-The pull request title is checked, because a squash-merged pull request's
-title becomes its commit message.
+Both are checked on every pull request: its title, because a squash-merged
+pull request's title becomes its commit message, and each of its commits,
+because a rebase-merged one keeps them. Squash `fixup!` commits before
+merging.
 
 These messages make the changelog: `feat`, `fix`, `perf` and `revert`
 commits are listed in `CHANGELOG.md` and pick the next version (`feat` a
