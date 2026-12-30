@@ -121,9 +121,10 @@ writer and focus on content, don't miss it.**
 - 🧮 Optional MathJax and LaTeX using [Jekyll Spaceship][jekyll-spaceship].
 - 🎬 Media (YouTube, Spotify, etc.) using [Jekyll Spaceship][jekyll-spaceship].
 - 📐 Diagrams (PlantUML, Mermaid) using [Jekyll Spaceship][jekyll-spaceship].
-- 📰 RSS feed using [Jekyll Feed][jekyll-feed].
-- 🚀 Optimized for search engines using [Jekyll Seo Tag][jekyll-seo-tag].
-- 🗺️ Sitemap using [Jekyll Sitemap][jekyll-sitemap].
+- 📰 RSS feed using [Jekyll Spaceship][jekyll-spaceship].
+- 🚀 Optimized for search engines using [Jekyll Spaceship][jekyll-spaceship].
+- 🗺️ Sitemap using [Jekyll Spaceship][jekyll-spaceship].
+- 📄 Pagination using [Jekyll Spaceship][jekyll-spaceship].
 - 🌐 Google Translate.
 - 📌 New and pinned post tags.
 - ⭐ Font Awesome 5 icons.
@@ -320,8 +321,5 @@ This theme is licensed under the [MIT license](https://opensource.org/licenses/m
 [yat-git-repo]: https://github.com/jeffreytse/jekyll-theme-yat/
 [yat-live-demo]: https://jeffreytse.github.io/jekyll-theme-yat/
 [jekyll-spaceship]: https://github.com/jeffreytse/jekyll-spaceship
-[jekyll-seo-tag]: https://github.com/jekyll/jekyll-seo-tag
-[jekyll-sitemap]: https://github.com/jekyll/jekyll-sitemap
-[jekyll-feed]: https://github.com/jekyll/jekyll-feed
 [highlight-js]: https://github.com/highlightjs/highlight.js
 [photoswipe-5]: https://photoswipe.com/

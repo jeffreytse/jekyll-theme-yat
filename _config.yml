@@ -270,11 +270,13 @@ kramdown:
   input: GFM
 
 plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-sitemap
-  - jekyll-paginate
   - jekyll-spaceship
+  # The demo uses jekyll-spaceship's paginate, seo, feed and sitemap
+  # processors (below). Without them, e.g. on GitHub Pages, use these:
+  # - jekyll-paginate
+  # - jekyll-seo-tag
+  # - jekyll-feed
+  # - jekyll-sitemap
 
 # jekyll-spaceship settings
 # The processors list replaces the default one, so keep the processors you
@@ -304,6 +306,11 @@ jekyll-spaceship:
     - keys-processor
     - wiki-processor
     - link-check-processor
+    # in place of jekyll-paginate, jekyll-seo-tag, jekyll-feed, jekyll-sitemap
+    - paginate-processor
+    - seo-processor
+    - feed-processor
+    - sitemap-processor
   github-processor:
     repository: jeffreytse/jekyll-theme-yat
   figure-processor:
