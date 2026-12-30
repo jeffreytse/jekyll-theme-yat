@@ -187,3 +187,22 @@ describe('contrast (WCAG AA)', () => {
     });
   }
 });
+
+describe('post content', () => {
+  it('keeps alert icons next to their titles', async () => {
+    await page.setViewport({ width: 1280, height: 800 });
+    await page.goto(server.url + '/spaceship/2026/12/26/alerts-tabs-and-code-titles.html', { waitUntil: 'networkidle0' });
+    // The gap between each alert title's icon and its text
+    const gaps = await page.$$eval('.markdown-alert-title', (titles) => titles.map((title) => {
+      const icon = title.querySelector('svg').getBoundingClientRect();
+      const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+      let text = walker.nextNode();
+      while (text && !text.textContent.trim()) text = walker.nextNode();
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      return range.getBoundingClientRect().left - icon.right;
+    }));
+    assert.ok(gaps.length >= 5, 'the post has alerts');
+    for (const gap of gaps) assert.ok(gap >= 0 && gap <= 16, `icon ${gap}px from its title`);
+  });
+});

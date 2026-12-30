@@ -465,12 +465,14 @@ html {
       }
     }
 
-    img, svg, iframe {
+    // Center images, diagrams and embeds on their own line. Decorative
+    // icons (aria-hidden, e.g. the icons of alert titles) stay inline.
+    img, svg:not([aria-hidden="true"]), iframe {
       margin-left: auto;
       margin-right: auto;
     }
 
-    img:not(.emoji), svg, iframe {
+    img:not(.emoji), svg:not([aria-hidden="true"]), iframe {
       display: block;
       max-height: 50vh;
     }
