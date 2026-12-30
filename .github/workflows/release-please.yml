@@ -51,7 +51,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
           REPO: ${{ github.repository }}
-          BRANCH: ${{ github.event.repository.default_branch }}
+          # (master, not the default branch: develop is the default in gitflow)
+          BRANCH: master
         run: |
           VERSION=${VERSION#v}
           if ! printf '%s' "$VERSION" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+'; then
@@ -72,6 +73,8 @@ jobs:
           # A token other than GITHUB_TOKEN lets the release pull request run
           # the tests; without the secret, re-run them by hand before merging.
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          # Releases are made from master; develop is the default branch
+          target-branch: master
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
           # A push only publishes a release pull request just merged: the
