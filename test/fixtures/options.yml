@@ -2,3 +2,7 @@
 search:
   recent: 0
   placeholder: "Find an article"
+
+# Custom photo previewer options
+photo_previewer:
+  bgOpacity: 0.5

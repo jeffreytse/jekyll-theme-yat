@@ -14,14 +14,8 @@
 
 <script>
   function initPhotoSwipe() {
-    let customOptions = {};
-
-    try {
-      const data = `{{ site.photo_previewer }}`.replaceAll("=>", ":");
-      customOptions = JSON.parse(data);
-    } catch (e) {
-      console.info("Invalid custom photo previewer options! " + e.message);
-    }
+    // The `photo_previewer` options of _config.yml, or {} without them
+    const customOptions = {{ site.photo_previewer | jsonify }} || {};
 
     // Define object and gallery options
     const options = Object.assign(

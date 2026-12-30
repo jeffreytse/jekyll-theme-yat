@@ -164,3 +164,13 @@ describe('with custom options', () => {
     assert.match(home, /data-recent="0"/);
   });
 });
+
+describe('photo previewer options', () => {
+  it('passes none when photo_previewer is not set', () => {
+    assert.match(read('default', POST), /const customOptions = null \|\| \{\};/);
+  });
+
+  it('passes photo_previewer from _config.yml as JSON', () => {
+    assert.match(read('options', POST), /const customOptions = \{"bgOpacity":0\.5\} \|\| \{\};/);
+  });
+});
