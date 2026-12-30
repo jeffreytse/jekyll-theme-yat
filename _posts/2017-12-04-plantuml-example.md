@@ -5,6 +5,9 @@ categories: example
 tags: [plantuml]
 ---
 
+> [!TIP]
+> More diagrams (Mermaid, Graphviz, D2 and more), with their source, in [[Diagrams as code]].
+
 ## My First PlantUML
 
 ### PlantUML Block-1

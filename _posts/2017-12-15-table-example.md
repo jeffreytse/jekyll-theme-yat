@@ -6,6 +6,9 @@ categories: example
 tags: [table]
 ---
 
+> [!TIP]
+> Every table feature, with its source, in [[Tables that do more]].
+
 ## Table example as below
 
 **For now, these extended features are provided:**
@@ -24,7 +27,7 @@ This feature is contributed by [pmccloghrylaing](https://github.com/pmccloghryla
 | ----: | --------------: | ---------: |
 |Glycolysis | 2 ATP                   ||
 |^^         | 2 NADH      | 3--5 ATP   |
-|Pyruvaye oxidation | 2 NADH | 5 ATP   |
+|Pyruvate oxidation | 2 NADH | 5 ATP   |
 |Citric acid cycle  | 2 ATP           ||
 |^^                 | 6 NADH | 15 ATP  |
 |^^                 | 2 FADH | 3 ATP   |

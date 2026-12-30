@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "This post demonstrates post content styles"
-categories: junk
+categories: misc
 author: "Bart Simpson"
 meta: "Springfield"
 ---

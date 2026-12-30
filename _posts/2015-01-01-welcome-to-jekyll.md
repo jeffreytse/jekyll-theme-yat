@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Welcome to Jekyll!
-subtitle: A awesome static site generator.
+subtitle: An awesome static site generator.
 author: Jeffrey
 categories: jekyll
 banner:
@@ -25,7 +25,7 @@ You’ll find this post in your `_posts` directory. Go ahead and edit it and re-
 
 To add new posts, simply add a file in the `_posts` directory that follows the convention `YYYY-MM-DD-name-of-post.ext` and includes the necessary front matter. Take a look at the source for this post to get an idea about how it works.
 
-## section 1
+## Code snippets
 
 Jekyll also offers powerful support for code snippets:
 
@@ -37,7 +37,7 @@ print_hi('Tom')
 #=> prints 'Hi, Tom' to STDOUT.
 {% endhighlight %}
 
-## section 2
+## Learn more
 
 Check out the [Jekyll docs][jekyll-docs] for more info on how to get the most out of Jekyll. File all bugs/feature requests at [Jekyll’s GitHub repo][jekyll-gh]. If you have questions, you can ask them on [Jekyll Talk][jekyll-talk].
 
@@ -59,7 +59,7 @@ int main() {
   cout << "Hello World!";
   return 0;
 }
-// prints 'Hi, Tom' to STDOUT.
+// prints 'Hello World!' to STDOUT.
 ```
 
 ```python

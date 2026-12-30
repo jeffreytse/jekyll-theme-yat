@@ -12,7 +12,7 @@ You can write regular [markdown](https://markdowntutorial.com/) here and Jekyll 
 
 ## Here is a secondary heading
 
-Here's a useless table:
+Here's a table:
 
 | Number | Next number | Previous number |
 | :------ |:--- | :--- |
@@ -58,22 +58,24 @@ foo(3)
 {% endhighlight %}
 
 ## Boxes
-You can add notification, warning and error boxes like this:
+You can add notification, warning and error boxes with alerts:
 
 ### Notification
 
-{: .box-note}
-**Note:** This is a notification box.
+> [!NOTE]
+> This is a notification box.
 
 ### Warning
 
-{: .box-warning}
-**Warning:** This is a warning box.
+> [!WARNING]
+> This is a warning box.
 
 ### Error
 
-{: .box-error}
-**Error:** This is an error box.
+> [!CAUTION]
+> This is an error box.
+
+See [[Alerts, tabs and code titles]] for all the types.
 
 ### Emoji
 
