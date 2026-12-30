@@ -1,0 +1,30 @@
+name: pr-title
+
+# A squash-merged pull request's title becomes the commit message that
+# release-please reads to pick the next version and write the changelog.
+# Check it follows Conventional Commits, e.g. "fix: keep the post nav
+# on one line". (Release pull requests, "chore(master): release X.Y.Z",
+# and "chore: release" merges of develop into master pass too.)
+# Only the title from the event is read: no token or checkout is needed.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the title follows Conventional Commits
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types='feat|fix|perf|revert|docs|ci|test|refactor|style|build|chore'
+          if printf '%s\n' "$TITLE" | grep -Eqx "($types)(\([a-z0-9._/-]+\))?!?: [^ ].*"; then
+            echo "OK: $TITLE"
+          else
+            echo "::error::\"$TITLE\" doesn't follow Conventional Commits: <type>[(scope)][!]: <subject>, with type one of ${types//|/, }. For example: \"fix: keep the post nav on one line\"."
+            exit 1
+          fi
