@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="0.55" stop-color="#1b1f4b"/>
+      <stop offset="1" stop-color="#3a1f5d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.3" r="0.45">
+      <stop offset="0" stop-color="#ff7a45" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff7a45" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffb36b"/>
+      <stop offset="0.55" stop-color="#fc6423"/>
+      <stop offset="1" stop-color="#8a2a12"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g fill="#fff">
+    <circle cx="90" cy="80" r="1.6" opacity="0.9"/>
+    <circle cx="210" cy="190" r="1.1" opacity="0.6"/>
+    <circle cx="330" cy="60" r="1.4" opacity="0.8"/>
+    <circle cx="460" cy="150" r="0.9" opacity="0.5"/>
+    <circle cx="560" cy="40" r="1.8" opacity="0.9"/>
+    <circle cx="690" cy="210" r="1.2" opacity="0.7"/>
+    <circle cx="800" cy="90" r="1" opacity="0.6"/>
+    <circle cx="930" cy="30" r="1.5" opacity="0.8"/>
+    <circle cx="1040" cy="170" r="0.8" opacity="0.5"/>
+    <circle cx="1480" cy="70" r="1.7" opacity="0.9"/>
+    <circle cx="1550" cy="230" r="1.1" opacity="0.6"/>
+    <circle cx="130" cy="330" r="1.3" opacity="0.7"/>
+    <circle cx="270" cy="420" r="0.9" opacity="0.5"/>
+    <circle cx="400" cy="300" r="1.6" opacity="0.8"/>
+    <circle cx="520" cy="470" r="1" opacity="0.6"/>
+    <circle cx="640" cy="360" r="1.4" opacity="0.8"/>
+    <circle cx="760" cy="520" r="0.8" opacity="0.5"/>
+    <circle cx="880" cy="400" r="1.2" opacity="0.7"/>
+    <circle cx="990" cy="560" r="1.6" opacity="0.8"/>
+    <circle cx="60" cy="560" r="1.1" opacity="0.6"/>
+    <circle cx="180" cy="690" r="1.5" opacity="0.8"/>
+    <circle cx="350" cy="620" r="0.9" opacity="0.5"/>
+    <circle cx="470" cy="770" r="1.3" opacity="0.7"/>
+    <circle cx="610" cy="690" r="1.7" opacity="0.9"/>
+    <circle cx="740" cy="820" r="1" opacity="0.6"/>
+    <circle cx="870" cy="720" r="1.4" opacity="0.8"/>
+    <circle cx="1010" cy="850" r="0.9" opacity="0.5"/>
+    <circle cx="1120" cy="760" r="1.2" opacity="0.7"/>
+    <circle cx="1260" cy="860" r="1.6" opacity="0.8"/>
+    <circle cx="1420" cy="780" r="1" opacity="0.6"/>
+    <circle cx="1540" cy="640" r="1.5" opacity="0.8"/>
+  </g>
+  <g transform="rotate(-18 1250 270)">
+    <ellipse cx="1250" cy="270" rx="250" ry="52" fill="none" stroke="#ffd7b0" stroke-opacity="0.35" stroke-width="10"/>
+    <circle cx="1250" cy="270" r="140" fill="url(#planet)"/>
+    <path d="M1000 270 a250 52 0 0 0 500 0" fill="none" stroke="#ffd7b0" stroke-opacity="0.75" stroke-width="10"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="2">
+    <path d="M-40 760 C 400 600, 900 640, 1700 420"/>
+    <path d="M-40 820 C 420 680, 960 720, 1700 520"/>
+  </g>
+</svg>
