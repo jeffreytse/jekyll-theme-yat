@@ -1,0 +1,576 @@
+/**
+ * Search: header button, dialog, results and search page
+ */
+$search-radius: 8px;
+$search-mark-color: rgba($brand-color, 0.22);
+$search-active-color: rgba($brand-color, 0.08);
+// Secondary text: at least 4.5:1 on the dialog in both themes (WCAG 1.4.3)
+$search-muted-color: #6b6b6b;
+$search-dark-muted-color: #9b9b9b;
+// Brand color dark enough for small link text on white (4.5:1)
+$search-link-color: darken($brand-color, 12%);
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+%search-focus-ring {
+  outline: 2px solid $brand-color;
+  outline-offset: 2px;
+}
+
+/* Header button: a wide input-like button on desktop, an icon on mobile */
+.site-nav {
+  @media screen and (min-width: $on-laptop + 1) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 24px;
+  padding: 4px 8px 4px 10px;
+  min-width: 300px;
+  font: inherit;
+  font-size: $base-font-size;
+  line-height: $base-line-height;
+  color: rgba($header-text-color, 0.65);
+  background: rgba($header-text-color, 0.04);
+  border: 1px solid rgba($header-text-color, 0.18);
+  border-radius: $search-radius;
+  cursor: pointer;
+  transition: 0.1s border-color, 0.1s color;
+
+  &:hover {
+    color: $header-text-color;
+    border-color: rgba($header-text-color, 0.4);
+  }
+
+  &:focus-visible {
+    @extend %search-focus-ring;
+  }
+
+  .search-icon {
+    flex: none;
+    fill: currentColor;
+  }
+
+  .search-trigger-text {
+    flex: 1;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .search-trigger-key {
+    flex: none;
+    padding: 0 6px;
+    font-family: inherit;
+    font-size: 0.85em;
+    border: 1px solid rgba($header-text-color, 0.2);
+    border-radius: 4px;
+  }
+
+  // Narrow desktops: no room beside the title and links for the wide field,
+  // so keep only the icon and the "/" hint (it stays a visible, labelled button)
+  @media screen and (min-width: $on-laptop + 1) and (max-width: 1023px) {
+    min-width: 0;
+
+    .search-trigger-text {
+      display: none;
+    }
+  }
+
+  // Sits just left of the menu icon, which is 18px wide at the nav's right edge
+  @include media-query($on-laptop) {
+    position: absolute;
+    top: 0;
+    right: 26px;
+    min-width: 0;
+    height: $header-height;
+    margin: 0;
+    padding: 0 10px;
+    background: none;
+    border: 0;
+    color: rgba($header-text-color, 0.8);
+
+    .search-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .search-trigger-text,
+    .search-trigger-key {
+      display: none;
+    }
+  }
+}
+
+html[data-scroll-status='top'] header.site-header-transparent .search-trigger {
+  color: rgba($white-color, 0.85);
+  border-color: rgba($white-color, 0.45);
+  background: rgba($white-color, 0.08);
+
+  .search-trigger-key {
+    border-color: rgba($white-color, 0.45);
+  }
+
+  @include media-query($on-laptop) {
+    background: none;
+  }
+}
+
+/* Dialog */
+html.search-open {
+  overflow: hidden;
+}
+
+.search-dialog {
+  width: min(640px, calc(100% - 32px));
+  max-width: none;
+  max-height: 80vh;
+  margin: 10vh auto auto;
+  padding: 0;
+  color: $text-color;
+  background: $background-color;
+  border: 0;
+  border-radius: $search-radius * 1.5;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+
+  &[open] {
+    display: flex;
+    animation: search-fade-in 0.15s ease-out;
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .search-dialog-inner {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .search-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .search-field {
+    border-bottom: 1px solid rgba($text-color, 0.1);
+  }
+
+  // Esc closes the dialog, so the browser's own clear button is not needed
+  .search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .search-results {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 8px 8px;
+  }
+
+  @include media-query($on-palm) {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+@keyframes search-fade-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-dialog[open] {
+    animation: none;
+  }
+}
+
+/* Panel: input, status, results, no-results help */
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+
+  &:focus-within {
+    box-shadow: inset 0 -2px 0 $brand-color;
+  }
+
+  .search-icon {
+    flex: none;
+    fill: rgba($text-color, 0.5);
+  }
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+  font: inherit;
+  font-size: $base-font-size * 1.15;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none; // the field's :focus-within underline shows focus instead
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+// At least 24px to hit (WCAG 2.5.8); with a touch screen there is no Esc
+// key, so it says "Close" instead and grows to 44px.
+.search-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px;
+  font: inherit;
+  color: $search-muted-color;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+
+  kbd {
+    padding: 1px 6px;
+    font-family: inherit;
+    font-size: $small-font-size;
+    border: 1px solid rgba($text-color, 0.3);
+    border-radius: 4px;
+  }
+
+  .search-close-text {
+    @extend .sr-only;
+  }
+
+  &:hover {
+    color: $text-color;
+  }
+
+  &:focus-visible {
+    @extend %search-focus-ring;
+  }
+
+  @media (pointer: coarse), screen and (max-width: $on-palm) {
+    min-width: 44px;
+    min-height: 44px;
+    margin-right: -8px;
+    padding: 0 8px;
+    color: $search-link-color;
+
+    .search-close-key {
+      display: none;
+    }
+
+    .search-close-text {
+      position: static !important;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+    }
+  }
+}
+
+.search-status {
+  margin: 0;
+  padding: 8px 16px 4px;
+  font-size: $small-font-size;
+  color: $search-muted-color;
+
+  &:empty {
+    padding: 0;
+  }
+}
+
+.search-recent-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px 4px;
+  font-size: $small-font-size;
+  color: $search-muted-color;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.search-recent-clear {
+  padding: 0 4px;
+  font: inherit;
+  color: $search-link-color;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @extend %search-focus-ring;
+  }
+}
+
+.search-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.search-result {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0;
+  padding: 8px 12px;
+  border-left: 3px solid transparent;
+  border-radius: $search-radius;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-selected='true'] {
+    background: $search-active-color;
+  }
+
+  // Selection is shown by the bar too, not only by color
+  &[aria-selected='true'] {
+    border-left-color: $brand-color;
+  }
+
+  &.search-recent {
+    display: block;
+  }
+
+  .search-recent-icon {
+    margin-right: 0.5em;
+    color: $search-muted-color;
+  }
+
+  mark {
+    padding: 0 1px;
+    color: inherit;
+    background: $search-mark-color;
+    border-radius: 2px;
+  }
+}
+
+.search-result-title {
+  font-weight: 600;
+}
+
+.search-result-meta {
+  font-size: $small-font-size;
+  color: $search-muted-color;
+  white-space: pre-wrap;
+}
+
+.search-result-snippet {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: $small-font-size;
+  color: $grey-color-dark;
+}
+
+.search-empty {
+  padding: 4px 16px 16px;
+  font-size: $small-font-size;
+
+  &[hidden] {
+    display: none;
+  }
+
+  p {
+    margin: 0 0 6px;
+  }
+
+  .search-browse {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .search-suggest[hidden] {
+    display: none;
+  }
+
+  .search-suggest-button {
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: $search-link-color;
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &:focus-visible {
+      @extend %search-focus-ring;
+    }
+  }
+
+  a {
+    color: $search-link-color;
+
+    &:focus-visible {
+      @extend %search-focus-ring;
+    }
+  }
+}
+
+/* Search page */
+.search-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: $spacing-unit 0;
+
+  .search-page-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .search-field {
+    border: 1px solid rgba($text-color, 0.2);
+    border-radius: $search-radius;
+
+    &:focus-within {
+      border-color: $brand-color;
+      box-shadow: 0 0 0 1px $brand-color;
+    }
+  }
+
+  .search-status {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .search-recent-head,
+  .search-empty {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .search-results {
+    margin-top: 8px;
+  }
+}
+
+/* Dark mode */
+html[data-theme='dark'] {
+  .search-dialog {
+    color: $dark-text-color;
+    background: #161616;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+
+    .search-field {
+      border-bottom-color: #2a2a2a;
+    }
+  }
+
+  .search-trigger {
+    color: rgba(#f8f8f8, 0.7);
+    background: rgba(#f8f8f8, 0.04);
+    border-color: rgba(#f8f8f8, 0.2);
+
+    .search-trigger-key {
+      border-color: rgba(#f8f8f8, 0.25);
+    }
+
+    &:hover {
+      color: #f8f8f8;
+    }
+
+    @include media-query($on-laptop) {
+      background: none;
+    }
+  }
+
+  .search-field .search-icon {
+    fill: rgba($dark-text-color, 0.6);
+  }
+
+  .search-close {
+    color: rgba($dark-text-color, 0.7);
+
+    kbd {
+      border-color: #444;
+    }
+  }
+
+  .search-result {
+    &:hover,
+    &[aria-selected='true'] {
+      background: rgba(#fff, 0.06);
+    }
+  }
+
+  .search-result-snippet {
+    color: #a3a3a3;
+  }
+
+  .search-status,
+  .search-recent-head,
+  .search-result-meta,
+  .search-recent-icon,
+  .search-close {
+    color: $search-dark-muted-color;
+  }
+
+  .search-input::placeholder {
+    color: $search-dark-muted-color;
+  }
+
+  .search-recent-clear,
+  .search-suggest-button,
+  .search-empty a {
+    color: $brand-color;
+  }
+
+  @media (pointer: coarse), screen and (max-width: $on-palm) {
+    .search-close {
+      color: $brand-color;
+    }
+  }
+
+  .search-page .search-field {
+    border-color: #333;
+  }
+}

@@ -239,6 +239,18 @@ yat:
 #   theme: "github-light"
 #   follow_site_theme: true
 
+# Search
+# Needs jekyll-spaceship's search-processor to write the index: add
+# `search-processor` to `jekyll-spaceship.processors` (see below).
+# Then a search button shows in the header (also opened with `/` or Ctrl/⌘+K).
+# For a full search page, add a page with `layout: search`.
+# search:
+#   enabled: true          # false hides search even when the index exists
+#   recent: 5              # recent searches to remember, 0 = none
+#   fuzzy: false           # true loads MiniSearch (~20 KB gzip) from jsDelivr
+#                          # for stronger typo tolerance in Latin-script text
+#   placeholder: "Search posts, tags, categories"
+
 # Build settings
 # highlighter: none
 markdown: kramdown
@@ -251,3 +263,21 @@ plugins:
   - jekyll-sitemap
   - jekyll-paginate
   - jekyll-spaceship
+
+# jekyll-spaceship settings
+# The processors list replaces the default one, so keep the processors you
+# use and add `search-processor` to turn search on.
+jekyll-spaceship:
+  processors:
+    - table-processor
+    - mathjax-processor
+    - plantuml-processor
+    - mermaid-processor
+    - polyfill-processor
+    - media-processor
+    - emoji-processor
+    - element-processor
+    - search-processor
+  search-processor:
+    fields: [title, subtitle, date, categories, tags]
+    content_limit: 3000

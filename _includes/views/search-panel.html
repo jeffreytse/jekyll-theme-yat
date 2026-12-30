@@ -1,0 +1,70 @@
+{%- comment -%}
+  Search input, live status, results listbox and no-results help.
+  Used by the header search dialog and the search page.
+  Params: id (unique prefix), label_id (id of a visible label, optional),
+          close (true to add the dialog's close button)
+{%- endcomment -%}
+
+{%- include functions.html func='get_search' -%}
+{%- assign panel_id = include.id | default: 'search' -%}
+
+<div class="search-panel" data-search
+     data-index-url="{{ search_index_url | escape }}"
+     data-recent="{{ search_recent | escape }}"
+     {%- if search_fuzzy %}
+     data-fuzzy-src="https://cdn.jsdelivr.net/npm/minisearch@7.3.0/dist/umd/index.js"
+     data-fuzzy-integrity="sha384-uMzRu8yp+SmVVA08PHq3hURD4jIhQc1QQFICQjvRRyC30+oBdJKZYTQlLGIKCB9u"
+     {%- endif %}>
+
+  <div class="search-field">
+    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/>
+    </svg>
+    <input type="search" id="{{ panel_id }}-input" class="search-input" data-search-input
+           role="combobox" aria-expanded="false" aria-autocomplete="list"
+           aria-controls="{{ panel_id }}-results"
+           {% if include.label_id -%}
+           aria-labelledby="{{ include.label_id }}"
+           {%- else -%}
+           aria-label="Search posts"
+           {%- endif %}
+           name="q" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="{{ search_placeholder | escape }}">
+    {%- if include.close %}
+    <button type="button" class="search-close" data-search-close>
+      <kbd class="search-close-key" aria-hidden="true">Esc</kbd>
+      <span class="search-close-text">Close</span><span class="sr-only"> search</span>
+    </button>
+    {%- endif %}
+  </div>
+
+  <p class="search-status" role="status" aria-live="polite" data-search-status></p>
+
+  <div class="search-recent-head" data-search-recent-head hidden>
+    <span>Recent searches</span>
+    <button type="button" class="search-recent-clear" data-search-recent-clear
+            aria-label="Clear recent searches">Clear</button>
+  </div>
+
+  <ul id="{{ panel_id }}-results" class="search-results" role="listbox"
+      aria-label="Search results" data-search-results></ul>
+
+  {%- assign browse_archives = site.pages | where: 'layout', 'archives' | first -%}
+  {%- assign browse_tags = site.pages | where: 'layout', 'tags' | first -%}
+  {%- assign browse_categories = site.pages | where: 'layout', 'categories' | first %}
+  <div class="search-empty" data-search-empty hidden>
+    <p class="search-suggest" data-search-suggest hidden>
+      Did you mean <button type="button" class="search-suggest-button" data-search-suggest-button></button>?
+    </p>
+    {%- if browse_archives or browse_tags or browse_categories %}
+    <p>Try fewer or different words, or browse posts by:</p>
+    <ul class="search-browse">
+      {%- if browse_archives %}<li><a href="{{ browse_archives.url | relative_url }}">{{ browse_archives.title | default: 'Archives' | escape }}</a></li>{% endif -%}
+      {%- if browse_tags %}<li><a href="{{ browse_tags.url | relative_url }}">{{ browse_tags.title | default: 'Tags' | escape }}</a></li>{% endif -%}
+      {%- if browse_categories %}<li><a href="{{ browse_categories.url | relative_url }}">{{ browse_categories.title | default: 'Categories' | escape }}</a></li>{% endif -%}
+    </ul>
+    {%- else %}
+    <p>Try fewer or different words.</p>
+    {%- endif %}
+  </div>
+</div>
