@@ -34,6 +34,9 @@ describe('with the search processor on', () => {
   it('gives the dialog a combobox, listbox, live status and close button', () => {
     const dialog = home.slice(home.indexOf('<dialog'), home.indexOf('</dialog>'));
     assert.match(dialog, /aria-labelledby="search-dialog-title"/);
+    // Not a heading: heading anchors (e.g. jekyll-spaceship's) would add
+    // their link text to the dialog's name.
+    assert.match(dialog, /<p id="search-dialog-title" class="sr-only">Search posts<\/p>/);
     assert.match(dialog, /role="combobox"[^>]*aria-controls="search-dialog-results"/);
     assert.match(dialog, /aria-label="Search posts"/);
     assert.match(dialog, /<ul id="search-dialog-results" class="search-results" role="listbox"/);
