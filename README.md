@@ -282,6 +282,8 @@ Issues and Pull Requests are greatly appreciated. If you've never contributed to
 
 You can start by [opening an issue](https://github.com/jeffreytse/jekyll-theme-yat/issues/new) describing the problem that you're looking to resolve and we'll go from there.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the branches (gitflow), commit messages (Conventional Commits) and how releases are made.
+
 To set up your environment, run `bundle install`. The theme is set up just
 like a normal Jekyll site: run `bundle exec jekyll serve` and open
 `http://localhost:4000`. The site regenerates as you change the theme or the
