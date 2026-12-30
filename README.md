@@ -97,6 +97,7 @@ I will respect your crucial support and say THANK YOU!
 - Google Translation support.
 - New post tag support.
 - Pin post tag support.
+- Search posts as you type, using [Jekyll Spaceship][jekyll-spaceship] gem.
 
 Also, visit the [Live Demo][yat-live-demo] site for the theme.
 
@@ -178,6 +179,61 @@ Here is a GitHub Action named [jekyll-deploy-action](https://github.com/jeffreyt
 ## Usage
 
 Add or update your available layouts, includes, sass and/or assets.
+
+### Search
+
+Yat searches your posts in the browser, using an index that the
+[Jekyll Spaceship][jekyll-spaceship] search processor writes when the site is
+built. Turn it on in your `_config.yml`. The processors list replaces
+spaceship's default list, so keep the processors you use:
+
+```yaml
+jekyll-spaceship:
+  processors:
+    - table-processor
+    - mathjax-processor
+    - plantuml-processor
+    - mermaid-processor
+    - polyfill-processor
+    - media-processor
+    - emoji-processor
+    - element-processor
+    - search-processor
+  search-processor:
+    fields: [title, subtitle, date, categories, tags]
+    content_limit: 3000   # characters of each post to index, 0 = all
+    # collections: [posts]  # other collections to search too
+    # pages: false          # true to search your pages (About, ...) too
+```
+
+A search button then shows in the header. It also opens with `/` or
+`Ctrl`/`⌘` + `K`. Results show as you type, and you can choose one with the
+arrow keys and `Enter`.
+
+For a full search page that you can link to (`/search/?q=jekyll`), add a page
+that uses the `search` layout:
+
+```yaml
+---
+layout: search
+title: Search
+permalink: /search/
+search: false   # keeps the search page itself out of results
+---
+```
+
+Options:
+
+```yaml
+search:
+  enabled: true          # false hides search even when the index exists
+  recent: 5              # recent searches to remember, 0 = none
+  fuzzy: false           # true loads MiniSearch (~20 KB gzip) from jsDelivr
+                         # for stronger typo tolerance in Latin-script text
+  placeholder: "Search posts, tags, categories"
+```
+
+To leave a post or page out of search, add `search: false` to its front matter.
 
 ## Development
 

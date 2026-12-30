@@ -1,0 +1,23 @@
+---
+layout: default
+---
+
+{%- include functions.html func='get_search' -%}
+
+<div class="search-page" data-search-page>
+  <h1 class="search-page-title">{{ page.title | default: 'Search' | escape }}</h1>
+
+  {%- if search_enabled %}
+  <form role="search" method="get" action="{{ page.url | relative_url }}">
+    <label for="search-page-input" id="search-page-label" class="search-page-label">Search posts</label>
+    {%- include views/search-panel.html id='search-page' label_id='search-page-label' %}
+  </form>
+  {%- else %}
+  <p>
+    Search needs the <code>search-processor</code> of jekyll-spaceship.
+    Add it to <code>jekyll-spaceship.processors</code> in <code>_config.yml</code>.
+  </p>
+  {%- endif %}
+
+  {{ content }}
+</div>

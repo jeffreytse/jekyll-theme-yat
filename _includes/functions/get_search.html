@@ -1,0 +1,38 @@
+{%- comment -%}
+  Search settings. Search is on when jekyll-spaceship's search-processor
+  writes the index and `search.enabled` is not false.
+  Sets: search_enabled, search_index_url, search_recent, search_fuzzy,
+  search_placeholder, search_page_url.
+{%- endcomment -%}
+
+{%- assign search_spaceship = site['jekyll-spaceship'] -%}
+{%- assign search_processors = search_spaceship.processors -%}
+{%- assign search_enabled = false -%}
+{%- if search_processors contains 'search-processor' and site.search.enabled != false -%}
+  {%- assign search_enabled = true -%}
+{%- endif -%}
+
+{%- assign search_index_file = search_spaceship['search-processor'].filename
+  | default: 'elastic-search.json' -%}
+{%- assign search_index_url = '/' | append: search_index_file | relative_url -%}
+
+{%- assign search_recent = 5 -%}
+{%- if site.search.recent != nil -%}
+  {%- assign search_recent = site.search.recent -%}
+{%- endif -%}
+
+{%- assign search_fuzzy = false -%}
+{%- if site.search.fuzzy == true -%}
+  {%- assign search_fuzzy = true -%}
+{%- endif -%}
+
+{%- assign search_placeholder = site.search.placeholder
+  | default: 'Search posts, tags, categories' -%}
+
+{%- assign search_page = site.pages | where: 'layout', 'search' | first -%}
+{%- assign search_page_url = nil -%}
+{%- if search_page -%}
+  {%- assign search_page_url = search_page.url | relative_url -%}
+{%- endif -%}
+
+{%- assign return = search_enabled -%}
