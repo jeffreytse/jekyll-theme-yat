@@ -773,6 +773,25 @@
     });
   }
 
-  initDialog();
-  initPages();
+  // Under Node (unit tests) export the pure parts; in a browser, start up.
+  if (typeof module === 'object' && module.exports) {
+    module.exports = {
+      fold: fold,
+      foldMap: foldMap,
+      tokens: tokens,
+      withinOneEdit: withinOneEdit,
+      editDistance: editDistance,
+      stemOf: stemOf,
+      matchRanges: matchRanges,
+      snippet: snippet,
+      tagList: tagList,
+      safeUrl: safeUrl,
+      basicEngine: basicEngine,
+      suggester: suggester
+    };
+  }
+  if (typeof document !== 'undefined') {
+    initDialog();
+    initPages();
+  }
 })();

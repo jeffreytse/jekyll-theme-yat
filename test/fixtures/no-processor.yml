@@ -1,0 +1,5 @@
+# jekyll-spaceship without its search processor
+jekyll-spaceship:
+  processors:
+    - table-processor
+    - element-processor

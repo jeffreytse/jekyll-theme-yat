@@ -244,6 +244,28 @@ Your theme is setup just like a normal Jekyll site! To test your theme, run `bun
 When your theme is released, only the files in `_data`, `_layouts`, `_includes`, `_sass` and `assets` tracked with Git will be bundled.
 To add a custom directory to your theme-gem, please edit the regexp in `jekyll-theme-yat.gemspec` accordingly.
 
+### Tests
+
+The tests need Ruby (for Jekyll), Node.js 20 or later and Google Chrome or
+Chromium. Install the Node packages once with `npm install`, then:
+
+```sh
+npm test             # everything, with a coverage report
+npm run test:unit    # only the search engine's unit tests (no Jekyll or Chrome needed)
+npm run test:e2e     # build the test sites, then the template and browser tests
+```
+
+- `test/unit` tests the search engine in `assets/js/search.js`.
+- `test/integration` builds the demo site in several configurations
+  (`test/fixtures`) and checks the HTML the templates produce.
+- `test/e2e` drives those sites in headless Chrome: keyboard use, focus,
+  layout at several screen widths, contrast and the theme's scroll helpers.
+
+`npm test` fails if coverage of `assets/js` drops below the thresholds in
+`.c8rc.json`. The HTML report is written to `coverage/index.html`. If Chrome is
+not found, set `CHROME_PATH` to its executable. The same tests run on every
+pull request (`.github/workflows/test.yml`).
+
 ## Contributing
 
 Issues and Pull Requests are greatly appreciated. If you've never contributed to an open source project before I'm more than happy to walk you through how to create a pull request.

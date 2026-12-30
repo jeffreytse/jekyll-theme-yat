@@ -1,0 +1,4 @@
+# Custom search options
+search:
+  recent: 0
+  placeholder: "Find an article"

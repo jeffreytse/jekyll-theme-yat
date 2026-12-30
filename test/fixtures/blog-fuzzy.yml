@@ -1,0 +1,4 @@
+# A site under a sub-path, with MiniSearch typo tolerance
+baseurl: /blog
+search:
+  fuzzy: true
