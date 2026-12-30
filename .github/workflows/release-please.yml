@@ -1,0 +1,161 @@
+name: release-please
+
+# Releases follow gitflow: work is merged into develop, and a release is
+# made from master.
+#
+# 1. Merge develop into master (a pull request from develop, merged with a
+#    merge commit so every Conventional Commit reaches master).
+# 2. Run this workflow by hand (Actions -> release-please -> Run workflow, or
+#    `gh workflow run release-please.yml [-f version=X.Y.Z]`). It opens or
+#    updates a "chore(master): release X.Y.Z" pull request with the next
+#    version (from the Conventional Commits since the last release, or the
+#    version given), its CHANGELOG.md entry and the bump of the gemspec
+#    version. Nothing opens one on its own.
+# 3. Merge that pull request (a push to master): the release is tagged and
+#    published on GitHub, the gem is pushed to RubyGems, and master is merged
+#    back into develop.
+# See CONTRIBUTING.md.
+
+on:
+  push:
+    branches: [master]
+  # (opens or updates the release pull request)
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release as this version (e.g. 2.0.0). Leave empty for the next version worked out from the commits.
+        type: string
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      version: ${{ steps.release.outputs.version }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      # release-please (with a manifest) takes a chosen version from a
+      # commit's Release-As footer: add an empty one to master
+      - name: Choose the version
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          VERSION=${VERSION#v}
+          if ! printf '%s' "$VERSION" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+'; then
+            echo "::error::Not a version (X.Y.Z): $VERSION"
+            exit 1
+          fi
+          head=$(gh api "repos/$REPO/git/ref/heads/$BRANCH" --jq .object.sha)
+          tree=$(gh api "repos/$REPO/git/commits/$head" --jq .tree.sha)
+          commit=$(gh api "repos/$REPO/git/commits" --jq .sha \
+            -f message="chore: release $VERSION"$'\n\n'"Release-As: $VERSION" \
+            -f tree="$tree" -f "parents[]=$head")
+          gh api -X PATCH "repos/$REPO/git/refs/heads/$BRANCH" -f sha="$commit" >/dev/null
+          echo "Release as $VERSION ($commit)"
+
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          # A token other than GITHUB_TOKEN lets the release pull request run
+          # the tests; without the secret, re-run them by hand before merging.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          # A push only publishes a release pull request just merged: the
+          # pull request itself is opened by hand, when releasing
+          skip-github-pull-request: ${{ github.event_name == 'push' }}
+
+  # Rewrites the new release's notes in the style of the release notes
+  # (.github/scripts/release_notes.py); then polish the introduction and
+  # highlights by editing the release (see CONTRIBUTING.md).
+  release-notes:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Style the release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > generated.md
+          python3 .github/scripts/release_notes.py "$TAG" < generated.md > styled.md
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file styled.md
+
+  # Pushes the gem to https://rubygems.org/gems/jekyll-theme-yat with
+  # trusted publishing: no API key is stored. It needs a trusted publisher
+  # on RubyGems.org for this repository and this workflow file
+  # (release-please.yml); see CONTRIBUTING.md.
+  gem:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.release-please.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Build the gem
+        run: |
+          built=$(ruby -e 'puts Gem::Specification.load("jekyll-theme-yat.gemspec").version')
+          if [ "$built" != "$VERSION" ]; then
+            echo "::error::The gemspec says $built, the release is $VERSION."
+            exit 1
+          fi
+          gem build jekyll-theme-yat.gemspec
+
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+
+      - name: Push to RubyGems
+        run: gem push "jekyll-theme-yat-$VERSION.gem"
+
+  # Gitflow: brings the release commit (version bump and CHANGELOG.md) back
+  # into develop, so the next release starts from it.
+  back-merge:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Merge master into develop
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          # 201: merged; 204: develop already has it; 409: a conflict
+          if ! gh api "repos/$REPO/merges" -f base=develop -f head="$TAG" \
+            -f commit_message="chore: merge $TAG into develop" --silent; then
+            echo "::error::Could not merge $TAG into develop (a conflict?). Merge master into develop by hand."
+            exit 1
+          fi
+          echo "develop has $TAG."
