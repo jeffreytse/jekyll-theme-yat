@@ -43,9 +43,9 @@ author: GitHub User
 copyright: "Unpublished Work (cleft) 2017-{currentYear} {author}"
 
 description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
+  Yat (Yet Another Theme) is a clean, modern Jekyll theme for writers, with
+  night mode, banners, search as you type, and tables, diagrams, math,
+  media, alerts and tabs from Jekyll Spaceship.
 
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. https://example.com
@@ -191,7 +191,7 @@ yat:
 #   text_size: 350          # Words default size
 
 # Pagination setting
-# paginate: 5
+paginate: 8
 
 # Photo previewer settings (PhotoSwipe 5)
 # the options please refer to: https://photoswipe.com/options/
@@ -232,12 +232,12 @@ yat:
 # See https://utteranc.es/
 # set follow_site_theme true to make utterances' theme follow the site's
 
-# utterances:
-#   repo: "owner/repo"
-#   issue_term: "title"
-#   label: "utterances comment"
-#   theme: "github-light"
-#   follow_site_theme: true
+utterances:
+  repo: "jeffreytse/jekyll-theme-yat"
+  issue_term: "pathname"
+  label: "utterances comment"
+  theme: "github-light"
+  follow_site_theme: true
 
 # Search
 # Needs jekyll-spaceship's search-processor to write the index: add
@@ -257,6 +257,11 @@ exclude:
   - coverage
   - package.json
   - package-lock.json
+  - README.md
+  - CONTRIBUTING.md
+  - CHANGELOG.md
+  - release-please-config.json
+  - jekyll-theme-yat.gemspec
 
 # Build settings
 # highlighter: none
@@ -276,15 +281,37 @@ plugins:
 # use and add `search-processor` to turn search on.
 jekyll-spaceship:
   processors:
+    # enabled by default
     - table-processor
     - mathjax-processor
     - plantuml-processor
     - mermaid-processor
     - polyfill-processor
+    - alert-processor
+    - code-processor
+    - tabs-processor
+    - figure-processor
     - media-processor
     - emoji-processor
     - element-processor
+    # turned on for this demo
     - search-processor
+    - anchor-processor
+    - github-processor
+    - kroki-processor
+    - image-processor
+    - geo-processor
+    - keys-processor
+    - wiki-processor
+    - link-check-processor
+  github-processor:
+    repository: jeffreytse/jekyll-theme-yat
+  figure-processor:
+    css: true
+  link-check-processor:
+    exclude:
+      - '#h-'             # section links, scrolled to by the theme's script
+      - '^local-doc\.html$' # a sample relative link in an example post
   search-processor:
     fields: [title, subtitle, date, categories, tags]
     content_limit: 3000
