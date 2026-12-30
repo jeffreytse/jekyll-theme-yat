@@ -5,6 +5,9 @@ categories: example
 tags: [mermaid]
 ---
 
+> [!TIP]
+> More diagrams (PlantUML, Graphviz, D2 and more), with their source, in [[Diagrams as code]].
+
 ### 1. Pie chart
 
 ```mermaid!

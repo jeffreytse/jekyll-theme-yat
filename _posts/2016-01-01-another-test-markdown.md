@@ -6,6 +6,11 @@ categories: markdown
 tags: [test]
 ---
 
+> [!NOTE]
+> This page collects odd cases used to test the theme and its plugins:
+> math, Liquid, escapes, tables and every audio format. For a tidier tour,
+> see [[A tour of Jekyll Spaceship]].
+
 Put the math expression within <span>$</span>...\$:
 
 \\(\LaTeX{}\\)
