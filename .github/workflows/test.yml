@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - master
+      - develop
 
 permissions:
   contents: read
@@ -56,3 +57,38 @@ jobs:
           name: coverage
           path: coverage/
           if-no-files-found: ignore
+
+  # Publishes the coverage figure for the README badge (shields.io reads
+  # coverage.json from the `badges` branch). Master pushes only, so pull
+  # requests never get write access.
+  coverage-badge:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage
+          path: coverage
+
+      - name: Push coverage.json to the badges branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir badges && cd badges
+          node -e '
+            const pct = require("../coverage/coverage-summary.json").total.lines.pct;
+            const color = pct >= 90 ? "brightgreen" : pct >= 80 ? "green" : pct >= 70 ? "yellowgreen" : pct >= 60 ? "yellow" : "red";
+            const badge = { schemaVersion: 1, label: "coverage", message: `${pct}%`, color };
+            require("fs").writeFileSync("coverage.json", JSON.stringify(badge) + "\n");
+            console.log(badge);
+          '
+          git init -q -b badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add coverage.json
+          git commit -q -m "Coverage for ${GITHUB_SHA::7}"
+          # One commit, replaced on every run, so the branch stays tiny
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:badges
