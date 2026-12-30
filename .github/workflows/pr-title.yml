@@ -5,7 +5,7 @@ name: pr-title
 # Check it follows Conventional Commits, e.g. "fix: keep the post nav
 # on one line". (Release pull requests, "chore(master): release X.Y.Z",
 # and "chore: release" merges of develop into master pass too.)
-# Only the title from the event is read: no token or checkout is needed.
+# The title check reads only the event: no token or checkout is needed.
 
 on:
   pull_request:
@@ -28,3 +28,33 @@ jobs:
             echo "::error::\"$TITLE\" doesn't follow Conventional Commits: <type>[(scope)][!]: <subject>, with type one of ${types//|/, }. For example: \"fix: keep the post nav on one line\"."
             exit 1
           fi
+
+  # Pull requests may also be rebase-merged, which keeps each commit: check
+  # every commit's message too (.github/scripts/check_commit_message.sh),
+  # refusing fixup!/squash! commits left unsquashed.
+  commits:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check every commit follows Conventional Commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          status=0
+          for commit in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            git log -1 --format=%B "$commit" > "$RUNNER_TEMP/msg"
+            if sh .github/scripts/check_commit_message.sh "$RUNNER_TEMP/msg"; then
+              echo "OK: $(git log -1 --format='%h %s' "$commit")"
+            else
+              echo "::error::$(git log -1 --format='%h %s' "$commit")"
+              status=1
+            fi
+          done
+          exit $status
