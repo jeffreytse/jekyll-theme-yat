@@ -3,3 +3,6 @@
 .sass-cache
 _site
 Gemfile.lock
+node_modules
+coverage
+.test-sites

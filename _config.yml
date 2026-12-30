@@ -251,6 +251,13 @@ yat:
 #                          # for stronger typo tolerance in Latin-script text
 #   placeholder: "Search posts, tags, categories"
 
+# Files for the theme's tests, not part of the site
+exclude:
+  - test
+  - coverage
+  - package.json
+  - package-lock.json
+
 # Build settings
 # highlighter: none
 markdown: kramdown

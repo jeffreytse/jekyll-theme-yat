@@ -1,0 +1,19 @@
+{
+  "name": "jekyll-theme-yat-tests",
+  "private": true,
+  "description": "Tests for the Yat Jekyll theme",
+  "scripts": {
+    "build:test-sites": "node test/support/build-sites.js",
+    "test:unit": "node --test \"test/unit/**/*.test.js\"",
+    "test:e2e": "npm run build:test-sites && node --test --test-concurrency=1 \"test/integration/**/*.test.js\" \"test/e2e/**/*.test.js\"",
+    "test": "npm run build:test-sites && c8 node --test --test-concurrency=1 \"test/unit/**/*.test.js\" \"test/integration/**/*.test.js\" \"test/e2e/**/*.test.js\"",
+    "coverage": "c8 report"
+  },
+  "devDependencies": {
+    "c8": "^10.1.3",
+    "puppeteer-core": "^24.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,3 @@
+# The index is written, but the theme's search is turned off
+search:
+  enabled: false

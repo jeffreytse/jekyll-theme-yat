@@ -1,0 +1,4 @@
+# Search also indexes pages (About, ...)
+jekyll-spaceship:
+  search-processor:
+    pages: true
