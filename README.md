@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://github.com/jeffreytse/jekyll-theme-yat">
-    <img alt="jekyll-theme-yat →~ jekyll" src="https://user-images.githubusercontent.com/9413601/106478481-346fdf00-64e4-11eb-9385-1ab5329c3234.png" width="600">
+    <img alt="YAT: Yet Another Theme. A modern theme for elegant writers" src=".github/assets/logo.svg" width="600">
   </a>
   <p> ✍️ Yet Another Theme: a modern, clean and neat Jekyll theme for writers. </p>
 
