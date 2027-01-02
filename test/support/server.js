@@ -43,7 +43,11 @@ function serve(name) {
     server.listen(0, '127.0.0.1', () => {
       resolve({
         url: `http://127.0.0.1:${server.address().port}`,
-        close: () => new Promise((done) => server.close(done)),
+        close: () => new Promise((done) => {
+          server.close(done);
+          // Chrome opens spare connections, which close() would wait for
+          server.closeAllConnections();
+        }),
       });
     });
   });
