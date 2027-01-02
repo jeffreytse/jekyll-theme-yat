@@ -1,7 +1,7 @@
 {%- comment -%}
-  The page's main heading for screen readers. A banner already shows one.
+  The page's main heading. A banner already shows one.
 {%- endcomment -%}
 {%- include functions.html func='get_banner' -%}
 {%- unless has_banner -%}
-<h1 class="visually-hidden">{{ page.title | escape }}</h1>
+<h1 class="page-heading">{{ page.title | escape }}</h1>
 {%- endunless -%}

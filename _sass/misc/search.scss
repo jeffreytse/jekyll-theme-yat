@@ -8,7 +8,7 @@ $search-active-color: rgba($brand-color, 0.08);
 $search-muted-color: #6b6b6b;
 $search-dark-muted-color: #9b9b9b;
 // Brand color dark enough for small link text on white (4.5:1)
-$search-link-color: darken($brand-color, 12%);
+$search-link-color: readable-color($brand-color, $background-color);
 
 .sr-only {
   position: absolute !important;
@@ -94,10 +94,11 @@ $search-link-color: darken($brand-color, 12%);
   }
 
   // Sits just left of the menu icon, which is 18px wide at the nav's right edge
+  // and has 9px of room to tap on this side
   @include media-query($on-laptop) {
     position: absolute;
     top: 0;
-    right: 26px;
+    right: 27px;
     min-width: 0;
     height: $header-height;
     margin: 0;

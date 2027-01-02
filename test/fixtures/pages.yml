@@ -2,3 +2,7 @@
 jekyll-spaceship:
   search-processor:
     pages: true
+
+# A brand color too light to read on white, and a NEW badge on every post
+brand_color: greatgold
+new_badge_days: 100000

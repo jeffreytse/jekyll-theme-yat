@@ -13,16 +13,17 @@ Part of the Yat theme series, after [[Pin posts, badges and excerpts]].
 ## Night mode
 
 Click the sun or moon in the header to switch between light and dark. By
-default, night mode turns on by itself in the evening (19:00 to 07:00), and a
-reader's choice wins for the rest of the visit:
+default, the site follows the light or dark setting of the reader's system, and
+a reader's choice wins for the rest of the visit:
 
 ```yaml title="_config.yml"
-night_mode: "auto"   # auto, manual, on or off
+night_mode: "auto"   # auto, clock, manual, on or off
 ```
 
 | Value    | Behavior                                                            |
 | :------- | :------------------------------------------------------------------ |
-| `auto`   | Dark from 19:00 to 07:00; the reader's choice lasts for the visit   |
+| `auto`   | Follows the reader's system; their choice here lasts for the visit  |
+| `clock`  | Dark from 19:00 to 07:00; the reader's choice lasts for the visit   |
 | `manual` | Starts light; the reader's choice is remembered on every visit      |
 | `on`     | Starts dark                                                         |
 | `off`    | Starts light                                                        |
@@ -36,6 +37,9 @@ or any color:
 brand_color: orangered   # orangered (#ff5100), greatgold (#f2cb05),
                          # greenblue (#389092), or e.g. "#1a8e42"
 ```
+
+Text in the brand color, such as links, gets a darker or lighter shade of it
+when it would be hard to read on the background.
 
 The theme color is the background of the page:
 
@@ -60,7 +64,7 @@ on this page:
 code_badge:
   enabled: "true"
   color: "#fff"
-  background_color: "#ff4e00"
+  background_color: "#d04200"
   text_transform: "uppercase"   # uppercase, lowercase or capitalize
 ```
 

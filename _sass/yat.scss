@@ -14,6 +14,8 @@ $base-font-size: 14px !default;
 $base-font-weight: 400 !default;
 $small-font-size:  $base-font-size * 0.875 !default;
 $base-line-height: 1.6 !default;
+$content-font-size: 17px !default; // text of posts and pages
+$content-font-size-small: 16px !default; // the same on small screens
 $base-transition-duration: 0.3s !default;
 
 $spacing-unit:     30px !default;
@@ -21,7 +23,7 @@ $spacing-unit:     30px !default;
 $text-color:       #1d1d1f !default;
 $background-color: #fff !default;
 
-$grey-color:       #777 !default;
+$grey-color:       #6e6e6e !default;
 $grey-color-light: lighten($grey-color, 40%) !default;
 $grey-color-dark:  darken($grey-color, 25%) !default;
 
@@ -74,6 +76,37 @@ $on-laptop:        800px !default;
   } @else {
     @return ($dividend / $divisor);
   }
+}
+
+// Relative luminance of a color, as WCAG defines it. The polynomial stands in
+// for the power function, which older Sass versions don't have.
+@function luminance($color) {
+  $channels: (red: 0.2126, green: 0.7152, blue: 0.0722);
+  $values: (red: red($color), green: green($color), blue: blue($color));
+  $sum: 0;
+  @each $name, $weight in $channels {
+    $c: divide(map-get($values, $name), 255);
+    $sum: $sum + $weight * $c * ($c * ($c * 0.305306011 + 0.682171111) + 0.012522878);
+  }
+  @return $sum;
+}
+
+@function contrast-ratio($a, $b) {
+  $a: luminance($a) + 0.05;
+  $b: luminance($b) + 0.05;
+  @return if($a > $b, divide($a, $b), divide($b, $a));
+}
+
+// The color itself, or the nearest shade of it that reads well as text on the
+// background (4.5:1 in WCAG, with a little to spare)
+@function readable-color($color, $background) {
+  $darker: luminance($background) > 0.18;
+  @for $i from 1 through 100 {
+    @if contrast-ratio($color, $background) < 4.7 {
+      $color: if($darker, darken($color, 1%), lighten($color, 1%));
+    }
+  }
+  @return $color;
 }
 
 // Import partials.

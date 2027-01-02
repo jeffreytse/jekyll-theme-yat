@@ -129,6 +129,7 @@ html {
   }
 
   .page-link {
+    display: inline-block;
     line-height: $base-line-height;
     color: $header-text-color;
     transition: 0.1s ease-in-out;
@@ -139,6 +140,13 @@ html {
       &:hover {
         text-decoration: underline;
       }
+    }
+
+    // The page being shown
+    &[aria-current] {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
     }
   }
 
@@ -157,6 +165,9 @@ html {
       display: block;
       float: right;
       text-align: center;
+      // A larger area to tap, up to the edge of the screen
+      padding: 0 18px 0 9px;
+      margin-right: -18px;
 
       > svg {
         fill: rgba($header-text-color, 80%);
@@ -213,12 +224,8 @@ html {
   }
 
   a {
-    $a-color: $brand-color;
-    color: $a-color;
-
-    &:hover {
-      color: lighten($a-color, 10%);
-    }
+    @include text-link;
+    color: var(--footer-link-color);
   }
 }
 
@@ -251,6 +258,7 @@ html {
     .post-tag {
       display: inline-block;
       margin: 0 12px 0 0;
+      padding: 2px 0;
     }
   }
 }
@@ -313,7 +321,7 @@ html {
   }
 
   .post-meta {
-    color: $grey-color;
+    color: var(--grey-color);
     font-size: $base-font-size;
     margin-bottom: $spacing-unit * 0.5;
   }
@@ -368,7 +376,8 @@ html {
   }
 
   .post-text {
-    color: $grey-color;
+    color: var(--grey-color);
+    font-size: $content-font-size-small;
     word-break: break-word;
     overflow-wrap: break-word;
     flex: 1;
@@ -388,7 +397,7 @@ html {
     }
 
     &:hover {
-      color: #787878;
+      color: var(--grey-color);
     }
   }
 
@@ -448,13 +457,44 @@ html {
     }
 
     .post-meta {
-      color: $grey-color;
+      color: var(--grey-color);
       padding-bottom: 15px;
     }
   }
 
   .post-content {
+    font-size: $content-font-size;
     margin-bottom: $spacing-unit;
+
+    @include media-query($on-laptop) {
+      font-size: $content-font-size-small;
+    }
+
+    blockquote {
+      font-size: 1.0625em;
+    }
+
+    pre, *:not(pre) > code {
+      font-size: 0.875em;
+    }
+
+    pre code {
+      font-size: inherit;
+    }
+
+    // Keep lines short enough to read on pages without a sidebar
+    > p, > ul, > ol, > dl, > blockquote {
+      max-width: 40em;
+    }
+
+    p, li, dd, td {
+      > a:not(.anchor),
+      > em > a,
+      > strong > a {
+        @include text-link;
+      }
+    }
+
     overflow-wrap: normal;
     word-wrap: normal;
     word-break: normal;
@@ -524,7 +564,9 @@ html {
 
     .post-link {
       @include relative-font-size(1.075);
-      color: $grey-color;
+      display: inline-block;
+      padding: 1px 0;
+      color: var(--grey-color);
 
       &:hover {
         color: darken($grey-color, 50%);
@@ -549,7 +591,7 @@ html {
 
   a {
     @include relative-font-size(1.125);
-    color: $grey-color;
+    color: var(--grey-color);
     max-width: 45%;
     display: flex;
     align-items: center;
@@ -605,7 +647,7 @@ html {
 
   .post-meta {
     font-size: $small-font-size;
-    color: $grey-color;
+    color: var(--grey-color);
   }
 }
 
@@ -935,12 +977,17 @@ html[data-header-transparent] .page-banner .page-banner-top {
 
   .post-meta {
     font-size: $small-font-size;
-    color: $grey-color;
+    color: var(--grey-color);
+  }
+
+  li {
+    padding: 1px 0;
   }
 
   li a {
     &.post-link {
       margin-left: 5px;
+      padding: 4px 0; // a larger area to tap
     }
 
     color: #303030;
@@ -982,12 +1029,14 @@ html[data-header-transparent] .page-banner .page-banner-top {
 
 .page-segments .post-badges {
   bottom: 0.1em;
+  margin-top: 0;
+  line-height: 1.4;
 }
 
 .post-badge {
   display: none;
   padding: 0px 3px;
-  background-color: $brand-color;
+  background-color: var(--link-color);
   color: #fff;
   font-size: 10px;
   font-weight: 600;

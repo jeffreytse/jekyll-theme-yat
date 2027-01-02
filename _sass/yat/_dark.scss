@@ -1,7 +1,12 @@
 $dark-background-color: #0e0e0e !default;
 $dark-text-color: #b0b0b0 !default;
+$dark-grey-color: #8f8f8f !default;
 
 html[data-theme="dark"]  {
+  --link-color: #{readable-color($brand-color, $dark-background-color)};
+  --footer-link-color: #{readable-color($brand-color, #000)};
+  --grey-color: #{$dark-grey-color};
+
   &[data-scroll-status='top'] {
     header.site-header-transparent {
       &.site-header {
@@ -27,7 +32,7 @@ html[data-theme="dark"]  {
   }
 
   *:not(pre) > code {
-    color: $dark-text-color;
+    color: #c8c8c8;
     background-color: #454545;
   }
 
@@ -103,10 +108,6 @@ html[data-theme="dark"]  {
   .pagination {
     .post-link {
       color: #bbb;
-    }
-
-    .post-excerpt {
-      color: $grey-color;
     }
 
     .post-list {
