@@ -14,3 +14,7 @@ banner:
   info_link: /about.html
   info_style: "color: gold"
   mute_button: false
+
+# No NEW badges, and dark mode by the clock
+new_badge_days: 0
+night_mode: clock

@@ -1,4 +1,13 @@
+{%- comment -%}
+  NEW shows on posts of the last days, until the visitor opens them.
+{%- endcomment -%}
+{%- assign new_badge_days = site.new_badge_days | default: 30 -%}
+{%- assign new_badge_since = new_badge_days | times: -86400 | plus: 0 -%}
+{%- assign post_time = post.date | date: '%s' | plus: 0 -%}
+{%- assign site_time = site.time | date: '%s' | plus: new_badge_since -%}
 <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
+  {%- if new_badge_days > 0 and post_time > site_time %}
   <span class="post-badge badge-new">NEW</span>
+  {%- endif %}
 </span>

@@ -11,6 +11,17 @@ dl, dd, ol, ul, figure {
 
 
 /**
+ * Colors of text that differ between light and dark mode
+ */
+html {
+  --link-color: #{readable-color($brand-color, $background-color)};
+  --footer-link-color: #{readable-color($brand-color, $footer-background-color)};
+  --grey-color: #{$grey-color};
+}
+
+
+
+/**
  * Basic styling
  */
 body {
@@ -170,7 +181,7 @@ h1, h2, h3, h4, h5, h6 {
  * Links
  */
 a {
-  color: $brand-color;
+  color: var(--link-color);
   text-decoration: none;
 
   &:hover {
@@ -186,11 +197,23 @@ a {
   }
 }
 
+// Links inside text: not told apart by their color alone
+@mixin text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
 /**
  * Blockquotes
  */
 blockquote {
-  color: $grey-color;
+  color: var(--grey-color);
   border-left: 4px solid $grey-color-light;
   padding-left: divide($spacing-unit, 2);
   @include relative-font-size(1.125);

@@ -130,9 +130,10 @@ yat:
 #   background_color: "yellow"
 
 # Night/Dark mode
-# Default mode is "auto", "auto" is for auto nightshift
-# (19:00 - 07:00), "manual" is for manual toggle, and
-# "on/off" is for default on/off.
+# Default mode is "auto", "auto" follows the light or dark
+# setting of the visitor's system, "clock" is for auto
+# nightshift (19:00 - 07:00), "manual" is for manual toggle,
+# and "on/off" is for default on/off.
 #
 # Whatever the user's choice is, it will supersede the
 # default setting of the site and be kept during the
@@ -142,12 +143,18 @@ yat:
 #
 # night_mode: "auto"
 
+# NEW badge
+# Posts of the last days show a NEW badge until the visitor opens them.
+# The days count back from when the site was built. Use 0 for no badge.
+#
+# new_badge_days: 30
+
 # Code badge setting
 # You can enable or disable the code badge and so on
 # code_badge:
 #   enabled: "true"
 #   color: "#fff"
-#   background_color: "#ff4e00"
+#   background_color: "#d04200"
 #   text_transform: "uppercase"  # ("uppercase", "lowercase", "capitalize")
 
 # If you want to link only specific pages in your header, uncomment

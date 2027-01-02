@@ -27,9 +27,15 @@ On this site, [[Welcome to Jekyll!]] is pinned with `top: 1` and
 
 ## The NEW badge
 
-Posts a reader hasn't opened yet show a **NEW** badge. It disappears once the
-post's link is visited, so returning readers see at a glance what they
-haven't read. It needs no setting.
+Posts of the last 30 days show a **NEW** badge. It disappears once the post's
+link is visited, so returning readers see at a glance what they haven't read.
+Change the number of days, or use `0` for no badge:
+
+```yaml title="_config.yml"
+new_badge_days: 30
+```
+
+The days count back from when the site was built.
 
 ## Excerpt images
 

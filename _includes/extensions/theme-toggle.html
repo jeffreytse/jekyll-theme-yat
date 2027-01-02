@@ -48,6 +48,27 @@
       }, 50);
     }
 
+    // Follow the light or dark setting of the visitor's system. Their own
+    // choice on this site wins until that setting changes.
+    function followSystem() {
+      var query = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function follow() {
+        themeData.system = query.matches;
+        handleThemeToggle(query.matches);
+      }
+
+      if (query.addEventListener) {
+        query.addEventListener('change', follow);
+      }
+
+      if (themeData.system === query.matches) {
+        handleThemeToggle(themeData.nightShift);
+      } else {
+        follow();
+      }
+    }
+
     function autoThemeToggle() {
       // Next time point of theme toggle
       var now = new Date();
@@ -87,6 +108,8 @@
     });
 
     if (nightModeOption == 'auto') {
+      followSystem();
+    } else if (nightModeOption == 'clock') {
       var data = autoThemeToggle();
 
       // Toggle theme by local setting
