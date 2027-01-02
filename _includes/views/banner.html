@@ -94,11 +94,20 @@
                 });
             }
 
+            // Visitors who ask for less motion see the first picture instead
+            var lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (lessMotion) {
+              video.autoplay = false;
+              video.pause();
+            }
+
             video.onloadstart = function() {
               video.currentTime = {{ banner_start_at }};
               video.volume = {{ banner_volume }};
               video.muted = true;
-              videoPlay();
+              if (!lessMotion) {
+                videoPlay();
+              }
             }
 
             video.onended = function() {

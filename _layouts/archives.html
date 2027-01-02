@@ -3,6 +3,8 @@ layout: framework
 sidebar: archive-list
 ---
 
+{%- include views/page-heading.html -%}
+
 {%- if site.posts.size > 0 -%}
 
   {% include functions.html func='log' level='debug' msg='Get datetimes value' %}

@@ -177,15 +177,27 @@ body {
   padding: 3px 10px;
   border-radius: 3px;
 
-  &:hover {
-    cursor: pointer;
-
+  @mixin open {
     .ct-language-dropdown {
       margin-top: 8px;
       max-height: 10000px;
       visibility: visible;
       box-shadow: 0 0 9px 3px rgba(0, 0, 0, .06);
     }
+  }
+
+  &:hover {
+    cursor: pointer;
+    @include open;
+  }
+
+  // By keyboard. Apart from :hover, for browsers that don't know :has()
+  &:focus-visible {
+    @include open;
+  }
+
+  &:has(:focus-visible) {
+    @include open;
   }
 
   &:before {

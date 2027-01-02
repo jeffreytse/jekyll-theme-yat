@@ -43,6 +43,11 @@ function smoothScrollTo(y, time) {
     clearTimeout(_scrollTimer[i]);
   }
 
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.scrollTo(scrollPos.x, y);
+    return;
+  }
+
   for (var i = 0; i <= count; i++) {
     (function() {
       var cur = i;
