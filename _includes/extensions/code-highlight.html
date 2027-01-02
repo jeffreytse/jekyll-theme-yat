@@ -51,7 +51,16 @@ document.addEventListener('DOMContentLoaded', function(event) {
     var enabled = ('{{ badge_enabled }}' || 'true').toLowerCase();
     if (enabled == 'true') {
       var pre = block.parentElement;
-      pre.classList.add('badge');
+      var lang = pre.getAttribute('data-lang');
+      var figure = pre.closest('.code-block');
+      var title = figure && figure.querySelector('.code-title');
+      if (title && lang) {
+        // Beside the title, where it covers no code
+        title.setAttribute('data-lang', lang);
+        title.classList.add('badge');
+      } else {
+        pre.classList.add('badge');
+      }
     }
   }
 
@@ -88,7 +97,8 @@ document.addEventListener('DOMContentLoaded', function(event) {
 
 <style>
   /* code language badge */
-  pre.badge::before {
+  pre.badge::before,
+  .code-title.badge::after {
     content: attr(data-lang);
     color: {{badge_color}};
     background-color: {{badge_background_color}};
@@ -100,6 +110,19 @@ document.addEventListener('DOMContentLoaded', function(event) {
     display: inline-block;
     position: absolute;
     right: 0;
+  }
+
+  .code-title.badge::after {
+    position: static;
+    flex: none;
+    border-radius: 3px;
+    font-weight: normal;
+    {%- unless site.code_badge.color or site.code_badge.background_color %}
+    /* Quieter than the title, unless the site chose the colors */
+    padding: 0;
+    color: #565656;
+    background-color: transparent;
+    {%- endunless %}
   }
 
   /* fix wrong badge display for firefox browser */

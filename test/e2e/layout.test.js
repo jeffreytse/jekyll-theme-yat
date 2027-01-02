@@ -205,4 +205,37 @@ describe('post content', () => {
     assert.ok(gaps.length >= 5, 'the post has alerts');
     for (const gap of gaps) assert.ok(gap >= 0 && gap <= 16, `icon ${gap}px from its title`);
   });
+
+  it('shows the title and language of a code block above its code', async () => {
+    for (const scheme of ['light', 'dark']) { // the system's, whatever the site shows
+      await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }]);
+      await page.setViewport({ width: 375, height: 800 });
+      await page.goto(server.url + '/spaceship/2026/12/26/alerts-tabs-and-code-titles.html', { waitUntil: 'networkidle0' });
+      const blocks = await page.$$eval('.code-block', (figures) => figures.map((figure) => {
+        const title = figure.querySelector('.code-title');
+        const pre = figure.querySelector('pre');
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        const code = pre.querySelector('code');
+        return {
+          language: getComputedStyle(title, '::after').content,
+          languageColor: getComputedStyle(title, '::after').color,
+          onCode: pre.classList.contains('badge'),
+          background: getComputedStyle(title).backgroundColor,
+          indent: range.getBoundingClientRect().left
+            - code.getBoundingClientRect().left - parseFloat(getComputedStyle(code).paddingLeft),
+          gap: pre.getBoundingClientRect().top - title.getBoundingClientRect().bottom,
+        };
+      }));
+      assert.ok(blocks.length >= 3, 'the post has code titles');
+      for (const block of blocks) {
+        assert.match(block.language, /attr|\w/);
+        assert.equal(block.onCode, false);
+        assert.equal(block.languageColor, 'rgb(86, 86, 86)'); // 5.7:1 on the title bar
+        assert.equal(block.background, 'rgb(226, 226, 226)');
+        assert.ok(Math.abs(block.indent) < 1, `title ${block.indent}px off the code`);
+        assert.ok(Math.abs(block.gap) < 1, `title ${block.gap}px above the code`);
+      }
+    }
+  });
 });

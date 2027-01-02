@@ -268,6 +268,36 @@ pre {
 
 
 /**
+ * Code blocks with a title, which looks like a part of the code block. Its
+ * colors are those of the code, in light and dark mode alike.
+ */
+.code-block {
+  > figcaption.code-title {
+    @include relative-font-size(0.9375);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 12px 6px 20px; // in line with the code
+    line-height: $base-line-height;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    color: #1d1d1f;
+    background-color: #e2e2e2;
+    border: 0;
+    border-radius: 6px 6px 0 0;
+  }
+
+  > .code-title + * pre {
+    margin-bottom: 0;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+  }
+}
+
+
+
+/**
  * Wrapper
  */
 .wrapper {
