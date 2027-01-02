@@ -49,9 +49,21 @@ banner:
   video: https://vjs.zencdn.net/v/oceans.mp4
   image: https://vjs.zencdn.net/v/oceans.png   # shown until the video plays
   loop: true        # play again at the end
-  volume: 0         # muted; browsers only autoplay muted videos
+  volume: 0         # no sound
   start_at: 2       # start two seconds in
 ```
+
+The video always starts muted, and a button in the corner of the banner lets
+visitors turn the sound on and off. Set `volume`, from 0 to 1, to choose how
+loud it is. To hide the button and keep the video silent, e.g. because it has
+no sound, use:
+
+```yaml
+banner:
+  mute_button: false
+```
+
+A `volume` of 0 hides the button too, as in this post.
 
 ## Say where it comes from
 

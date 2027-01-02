@@ -79,6 +79,7 @@
         <video
           autoplay=""
           poster="{{ banner_image }}"
+          muted
           playsinline
         >
           <source src="{{ banner_video }}">
@@ -96,15 +97,14 @@
             video.onloadstart = function() {
               video.currentTime = {{ banner_start_at }};
               video.volume = {{ banner_volume }};
-              video.muted = (video.volume == 0);
+              video.muted = true;
               videoPlay();
             }
 
             video.onended = function() {
               video.currentTime = {{ banner_start_at }};
-              video.volume = 0;
             {%- if banner_loop -%}
-              video.play();
+              videoPlay();
             {%- endif -%}
             }
           })();
@@ -140,6 +140,39 @@
     {%- assign banner_info = banner_info | strip -%}
     {%- assign banner_info_link = banner_info_link | strip -%}
     <div class="page-banner-bottom">
+    {%- assign sound_volume = banner_volume | times: 1.0 -%}
+    {%- if banner_video and banner_mute_button and sound_volume > 0 -%}
+      <button type="button" class="page-banner-sound" aria-label="Turn sound on" title="Turn sound on" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="speaker" d="M3 9v6h4l5 5V4L7 9z"/>
+          <path class="sound-on" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/>
+          <path class="sound-off" d="M16 9l6 6M22 9l-6 6"/>
+        </svg>
+      </button>
+      <script>
+        (function() {
+          var video = document.querySelector('.page-banner .page-banner-img > video');
+          var button = document.querySelector('.page-banner-sound');
+          var update = function() {
+            var label = video.muted ? 'Turn sound on' : 'Turn sound off';
+            button.classList.toggle('is-on', !video.muted);
+            button.setAttribute('aria-label', label);
+            button.title = label;
+          };
+
+          button.onclick = function() {
+            video.muted = !video.muted;
+            // A video that doesn't loop may have ended: play it again
+            if (!video.muted && video.paused) {
+              video.play().catch(function() {});
+            }
+          };
+          video.addEventListener('volumechange', update);
+          update();
+          button.hidden = false;
+        })();
+      </script>
+    {%- endif -%}
     {%- if banner_info != '' -%}
       {%- if banner_info_link != '' -%}
       <a class="page-banner-info" href="{{ banner_info_link | relative_url | escape }}">{{ banner_info | escape }}</a>

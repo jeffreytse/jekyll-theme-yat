@@ -54,8 +54,13 @@
 
 {%- include functions.html func='log' level='debug' msg='Get banner_volume value' -%}
 {% assign name = 'banner.volume' %}
-{%- include functions.html func='get_value' default=0 -%}
+{%- include functions.html func='get_value' default=1 -%}
 {% assign banner_volume = return %}
+
+{%- include functions.html func='log' level='debug' msg='Get banner_mute_button value' -%}
+{% assign name = 'banner.mute_button' %}
+{%- include functions.html func='get_value' default=true -%}
+{% assign banner_mute_button = return %}
 
 {%- include functions.html func='log' level='debug' msg='Get banner_start_at value' -%}
 {% assign name = 'banner.start_at' %}
