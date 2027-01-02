@@ -44,3 +44,19 @@ describe('banner info', () => {
     assert.match(label(read('options', VIDEO_POST)), /Sample video from Video\.js/);
   });
 });
+
+describe('banner sound button', () => {
+  const SOUND_POST = 'jekyll/2015/01/01/welcome-to-jekyll.html';
+
+  it('is there when the video has a volume', () => {
+    const html = read('default', SOUND_POST);
+    assert.match(html, /<button type="button" class="page-banner-sound" aria-label="Turn sound on"/);
+    assert.match(html, /<video[^>]*\smuted\b/);
+  });
+
+  it('is left out for silent videos and images', () => {
+    for (const file of [VIDEO_POST, IMAGE_POST, 'index.html']) {
+      assert.doesNotMatch(read('default', file), /page-banner-sound/);
+    }
+  });
+});

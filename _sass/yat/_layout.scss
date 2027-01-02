@@ -728,20 +728,83 @@ html {
     }
   }
 
-  .page-banner-info {
+  .page-banner-info,
+  .page-banner-sound {
     position: relative;
-    min-width: 0;
-    max-width: 60ch;
     margin: 10px 0 20px;
-    padding: 3px 10px;
     border-radius: 4px;
     font-size: $small-font-size;
     color: $banner-text-color;
     background-color: rgba(0, 0, 0, 0.6);
-    overflow-wrap: anywhere;
 
     @include media-query($on-palm) {
       margin-bottom: 10px;
+    }
+  }
+
+  // A light ring in a dark one, to show on any picture
+  a.page-banner-info,
+  .page-banner-sound {
+    &:focus-visible {
+      outline: 2px solid $banner-text-color;
+      outline-offset: -2px;
+      box-shadow: 0 0 0 2px #000;
+    }
+  }
+
+  .page-banner-info {
+    min-width: 0;
+    max-width: 60ch;
+    padding: 3px 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .page-banner-sound {
+    flex: none;
+    width: 30px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+
+    & + script + .page-banner-info {
+      margin-left: 10px;
+    }
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    // A larger area to tap
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -10px -8px;
+    }
+
+    svg {
+      display: block;
+      width: 18px;
+      height: 18px;
+      margin: auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .speaker {
+      fill: currentColor;
+      stroke-linejoin: round;
+    }
+
+    &:not(.is-on) .sound-on,
+    &.is-on .sound-off {
+      display: none;
     }
   }
 
@@ -753,13 +816,6 @@ html {
 
     &:hover {
       text-decoration-color: currentColor;
-    }
-
-    // A light ring in a dark one, to show on any picture
-    &:focus-visible {
-      outline: 2px solid $banner-text-color;
-      outline-offset: -2px;
-      box-shadow: 0 0 0 2px #000;
     }
 
     // A larger area to tap

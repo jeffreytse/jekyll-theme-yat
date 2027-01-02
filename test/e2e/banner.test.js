@@ -100,3 +100,36 @@ describe('banner info', () => {
     });
   }
 });
+
+describe('banner sound button', () => {
+  const SOUND_POST = '/jekyll/2015/01/01/welcome-to-jekyll.html';
+
+  it('turns the sound on and off, by mouse and keyboard', async () => {
+    const page = await openPage(browser);
+    await page.setRequestInterception(true); // no need for the real video
+    page.on('request', (req) => (req.url().startsWith(server.url) ? req.continue() : req.abort()));
+    await page.goto(server.url + SOUND_POST, { waitUntil: 'domcontentloaded' });
+    await sleep(400);
+    const state = () => page.evaluate(() => {
+      const video = document.querySelector('.page-banner video');
+      const button = document.querySelector('.page-banner-sound');
+      return { muted: video.muted, volume: video.volume, label: button.getAttribute('aria-label') };
+    });
+    const off = { muted: true, volume: 0.8, label: 'Turn sound on' };
+    const on = { muted: false, volume: 0.8, label: 'Turn sound off' };
+
+    assert.deepEqual(await state(), off, 'starts muted');
+    await page.click('.page-banner-sound');
+    await sleep(100);
+    assert.deepEqual(await state(), on, 'click turns it on');
+    await page.$eval('.page-banner video', (video) => video.onended());
+    await sleep(100);
+    assert.equal((await state()).volume, 0.8, 'keeps the volume when it loops');
+    await page.$eval('.page-banner video', (video) => { video.muted = false; });
+    await page.focus('.page-banner-sound');
+    await page.keyboard.press('Space');
+    await sleep(100);
+    assert.deepEqual(await state(), off, 'Space turns it off');
+    await closePage(page);
+  });
+});

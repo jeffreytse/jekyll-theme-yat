@@ -49,9 +49,12 @@ banner:
   video: https://vjs.zencdn.net/v/oceans.mp4
   image: https://vjs.zencdn.net/v/oceans.png   # shown until the video plays
   loop: true        # play again at the end
-  volume: 0         # muted; browsers only autoplay muted videos
+  volume: 0         # no sound
   start_at: 2       # start two seconds in
 ```
+
+The video always starts muted. Set `volume` above 0, up to 1, and a button in
+the corner of the banner lets visitors turn the sound on and off.
 
 ## Say where it comes from
 
