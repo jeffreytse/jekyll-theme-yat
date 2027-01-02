@@ -150,7 +150,8 @@ yat:
 # new_badge_days: 30
 
 # Code badge setting
-# You can enable or disable the code badge and so on
+# You can enable or disable the code badge and so on. Its background is the
+# brand color by default, in a shade that is easy to read.
 # code_badge:
 #   enabled: "true"
 #   color: "#fff"

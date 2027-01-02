@@ -10,11 +10,11 @@
 {%- assign badge_enabled = return -%}
 
 {%- assign name = 'code_badge.color' -%}
-{%- include functions.html func='get_value' default='#fff' -%}
+{%- include functions.html func='get_value' default='var(--badge-text-color)' -%}
 {%- assign badge_color = return -%}
 
 {%- assign name = 'code_badge.background_color' -%}
-{%- include functions.html func='get_value' default='#d04200' -%}
+{%- include functions.html func='get_value' default='var(--link-color)' -%}
 {%- assign badge_background_color = return -%}
 
 {%- assign name = 'code_badge.text_transform' -%}
@@ -112,17 +112,15 @@ document.addEventListener('DOMContentLoaded', function(event) {
     right: 0;
   }
 
+  /* The same badge at the end of the title, as high as its first line */
   .code-title.badge::after {
     position: static;
     flex: none;
-    border-radius: 3px;
+    align-self: flex-start;
+    margin: -6px 0;
+    padding: 6px .5em;
+    border-top-right-radius: 6px;
     font-weight: normal;
-    {%- unless site.code_badge.color or site.code_badge.background_color %}
-    /* Quieter than the title, unless the site chose the colors */
-    padding: 0;
-    color: #565656;
-    background-color: transparent;
-    {%- endunless %}
   }
 
   /* fix wrong badge display for firefox browser */

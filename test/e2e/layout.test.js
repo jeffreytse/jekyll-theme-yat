@@ -208,33 +208,77 @@ describe('post content', () => {
 
   it('shows the title and language of a code block above its code', async () => {
     for (const scheme of ['light', 'dark']) { // the system's, whatever the site shows
-      await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }]);
+      await page.emulateMediaFeatures([
+        { name: 'prefers-color-scheme', value: scheme },
+        { name: 'prefers-reduced-motion', value: 'reduce' },
+      ]);
       await page.setViewport({ width: 375, height: 800 });
       await page.goto(server.url + '/spaceship/2026/12/26/alerts-tabs-and-code-titles.html', { waitUntil: 'networkidle0' });
-      const blocks = await page.$$eval('.code-block', (figures) => figures.map((figure) => {
-        const title = figure.querySelector('.code-title');
-        const pre = figure.querySelector('pre');
-        const range = document.createRange();
-        range.selectNodeContents(title);
-        const code = pre.querySelector('code');
-        return {
-          language: getComputedStyle(title, '::after').content,
-          languageColor: getComputedStyle(title, '::after').color,
-          onCode: pre.classList.contains('badge'),
-          background: getComputedStyle(title).backgroundColor,
-          indent: range.getBoundingClientRect().left
-            - code.getBoundingClientRect().left - parseFloat(getComputedStyle(code).paddingLeft),
-          gap: pre.getBoundingClientRect().top - title.getBoundingClientRect().bottom,
-        };
-      }));
-      assert.ok(blocks.length >= 3, 'the post has code titles');
-      for (const block of blocks) {
-        assert.match(block.language, /attr|\w/);
-        assert.equal(block.onCode, false);
-        assert.equal(block.languageColor, 'rgb(86, 86, 86)'); // 5.7:1 on the title bar
-        assert.equal(block.background, 'rgb(226, 226, 226)');
-        assert.ok(Math.abs(block.indent) < 1, `title ${block.indent}px off the code`);
-        assert.ok(Math.abs(block.gap) < 1, `title ${block.gap}px above the code`);
+      for (const theme of ['light', 'dark']) {
+        await page.evaluate((dark) => {
+          const sw = document.getElementById('theme-switch');
+          if (sw.checked !== dark) sw.click();
+        }, theme === 'dark');
+        await sleep(200);
+        const blocks = await page.evaluate(() => {
+          const rgb = (color) => color.match(/[\d.]+/g).slice(0, 3).map(Number);
+          const light = (color) => rgb(color)
+            .map((v) => v / 255)
+            .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+            .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0.05);
+          const contrast = (a, b) => Math.max(light(a) / light(b), light(b) / light(a));
+          return [...document.querySelectorAll('.code-block')].map((figure) => {
+            const title = figure.querySelector('.code-title');
+            const code = figure.querySelector('pre code');
+            const [titleStyle, label, codeStyle] = [
+              getComputedStyle(title), getComputedStyle(title, '::after'), getComputedStyle(code),
+            ];
+            const range = document.createRange();
+            range.selectNodeContents(title);
+            return {
+              language: title.dataset.lang,
+              onCode: code.parentElement.classList.contains('badge'),
+              titleContrast: contrast(titleStyle.color, titleStyle.backgroundColor),
+              labelContrast: contrast(label.color, label.backgroundColor),
+              labelColor: label.backgroundColor,
+              // Fills the end of the title bar
+              labelHeight: parseFloat(label.height) + 12 - title.getBoundingClientRect().height,
+              barPadding: titleStyle.paddingRight,
+              // Title bar and code are both light or both dark
+              barToCode: contrast(titleStyle.backgroundColor, codeStyle.backgroundColor),
+              darkCode: light(codeStyle.backgroundColor) < 0.2,
+              textContrast: Math.min(...[code, ...code.querySelectorAll('span')]
+                .map((el) => contrast(getComputedStyle(el).color, codeStyle.backgroundColor))),
+              indent: range.getBoundingClientRect().left
+                - code.getBoundingClientRect().left - parseFloat(codeStyle.paddingLeft),
+              gap: figure.querySelector('pre').getBoundingClientRect().top - title.getBoundingClientRect().bottom,
+            };
+          });
+        });
+        assert.ok(blocks.length >= 3, 'the post has code titles');
+        // The badge looks the same with and without a title
+        const [withTitle, without] = await page.evaluate(() => {
+          const look = (el, pseudo) => {
+            const style = getComputedStyle(el, pseudo);
+            return ['color', 'backgroundColor', 'fontFamily', 'fontSize', 'fontWeight', 'paddingLeft',
+              'paddingRight', 'textTransform', 'lineHeight'].map((name) => `${name}: ${style[name]}`);
+          };
+          return [look(document.querySelector('.code-title.badge'), '::after'),
+            look(document.querySelector('pre.badge'), '::before')];
+        });
+        assert.deepEqual(withTitle, without);
+        for (const block of blocks) {
+          const about = `${theme} page, ${scheme} system: ${JSON.stringify(block)}`;
+          assert.ok(block.language && !block.onCode, about);
+          assert.equal(block.darkCode, theme === 'dark', about);
+          assert.ok(block.titleContrast >= 4.5 && block.labelContrast >= 4.5, about);
+          // The brand color, in the shade for the page
+          assert.equal(block.labelColor, theme === 'dark' ? 'rgb(255, 81, 0)' : 'rgb(204, 65, 0)', about);
+          assert.ok(Math.abs(block.labelHeight) < 1 && block.barPadding === '0px', about);
+          assert.ok(block.barToCode < 1.5, about);
+          if (theme === 'dark') assert.ok(block.textContrast >= 4.5, about);
+          assert.ok(Math.abs(block.indent) < 1 && Math.abs(block.gap) < 1, about);
+        }
       }
     }
   });

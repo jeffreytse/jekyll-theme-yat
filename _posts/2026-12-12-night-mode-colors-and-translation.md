@@ -58,7 +58,7 @@ selection:
 ## Code badges
 
 Code blocks show their language in a badge at the top right, as in the blocks
-on this page:
+on this page. It has the brand color, unless you choose another:
 
 ```yaml title="_config.yml"
 code_badge:

@@ -17,6 +17,7 @@ html {
   --link-color: #{readable-color($brand-color, $background-color)};
   --footer-link-color: #{readable-color($brand-color, $footer-background-color)};
   --grey-color: #{$grey-color};
+  --badge-text-color: #fff; // on the link color
 }
 
 
@@ -268,17 +269,17 @@ pre {
 
 
 /**
- * Code blocks with a title, which looks like a part of the code block. Its
- * colors are those of the code, in light and dark mode alike.
+ * Code blocks with a title, which looks like a part of the code block
  */
 .code-block {
   > figcaption.code-title {
-    @include relative-font-size(0.9375);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 6px 12px 6px 20px; // in line with the code
+    padding: 6px 0 6px 20px; // in line with the code
+    font-family: monospace; // the font and size of the code
+    font-size: 0.875em;
     line-height: $base-line-height;
     font-weight: 600;
     overflow-wrap: anywhere;
