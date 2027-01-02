@@ -61,10 +61,28 @@ document.addEventListener('DOMContentLoaded', function(event) {
     hljs.highlightBlock(block);
   }
 
+  // Let the keyboard scroll the code blocks that are wider than the page
+  function updateScrollable() {
+    for (var i = 0; i < els.length; i++) {
+      [els[i], els[i].parentElement].forEach(function(el) {
+        var scrolls = el.scrollWidth > el.clientWidth && getComputedStyle(el).overflowX !== 'visible';
+        if (scrolls) {
+          el.setAttribute('tabindex', '0');
+        } else {
+          el.removeAttribute('tabindex');
+        }
+      });
+    }
+  }
+
   for (var i = 0; i < els.length; i++) {
     var el = els[i];
     handle(el);
   }
+
+  updateScrollable();
+  window.addEventListener('load', updateScrollable);
+  window.addEventListener('resize', updateScrollable);
 });
 </script>
 

@@ -8,8 +8,11 @@
   border-radius: 32px;
   right: 60px;
   bottom: 48px;
+  padding: 0;
+  border: 0;
   cursor: pointer;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(10px);
   box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
   font-size: 24px;
@@ -28,6 +31,7 @@
 
 .click-to-top.show {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
 }
 

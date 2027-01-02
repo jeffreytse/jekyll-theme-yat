@@ -9,13 +9,13 @@
 <div id="google_translate_element" style="display: none;">
 </div>
 
-<div class="ct-language">
+<div class="ct-language" tabindex="0" role="group" aria-label="Language">
   <ul class="list-unstyled ct-language-dropdown">
     {% for item in translate_langs %}
       <li>
         <a href="#" class="lang-select" data-lang="{{ item.lang }}">
           {% if item.img %}
-          <img src="{{ item.img }}" title="{{ item.text }}">
+          <img src="{{ item.img }}" title="{{ item.text }}" alt="{{ item.text }}">
           {% else %}
             {{ item.text }}
           {% endif %}

@@ -52,7 +52,12 @@
   }
 
   [type="checkbox"] {
-    display: none;
+    @include visually-hidden;
+  }
+
+  [type="checkbox"]:focus-visible ~ label {
+    outline: 2px solid $brand-color;
+    outline-offset: 2px;
   }
 
   /* Toggle */

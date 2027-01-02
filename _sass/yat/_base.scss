@@ -96,6 +96,70 @@ li {
 
 
 /**
+ * For screen readers only
+ */
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+
+  // Added to headings by plugins, and not to be reached by keyboard here
+  a {
+    display: none;
+  }
+}
+
+
+
+/**
+ * Link to the content, shown when it has the keyboard focus
+ */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 8px 16px;
+  border-radius: 4px;
+  color: $text-color;
+  background-color: $background-color;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+
+  &:not(:focus) {
+    @include visually-hidden;
+    position: fixed;
+  }
+}
+
+
+
+/**
+ * Less motion for visitors who ask for it
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+/**
  * Headings
  */
 h1, h2, h3, h4, h5, h6 {

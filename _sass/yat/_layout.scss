@@ -164,6 +164,18 @@ html {
       }
     }
 
+    // Invisible, but reachable by keyboard
+    .nav-trigger {
+      @include visually-hidden;
+      display: block;
+    }
+
+    .nav-trigger:focus-visible ~ label .menu-icon > svg {
+      outline: 2px solid $brand-color;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
     input ~ .trigger {
       clear: both;
       display: none;
@@ -251,6 +263,12 @@ html {
   -ms-flex: none; /* <-- Fix IE footer issue */
   padding: $spacing-unit * 2 0;
   padding-top: 72px;
+  scroll-margin-top: $header-height;
+
+  // Focused by the skip link only
+  &:focus {
+    outline: none;
+  }
 }
 
 .page-heading {
@@ -891,6 +909,10 @@ html[data-header-transparent] .page-banner .page-banner-top {
   .page-segments-list {
     margin-left: 0;
     list-style: none;
+
+    &:not(:last-child) {
+      margin-bottom: 0;
+    }
   }
 
   .segment-name {
