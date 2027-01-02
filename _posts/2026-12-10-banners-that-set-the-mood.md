@@ -17,6 +17,8 @@ banner:
   min_height: "38vh"
   heading_style: "font-size: 3.4em; font-weight: bold"
   subheading_style: "color: #9fe3ff"
+  info: "Sample video from Video.js"
+  info_link: https://videojs.com
 ---
 
 The banner above is a muted, looping video, with its first frame as the image
@@ -51,6 +53,20 @@ banner:
   start_at: 2       # start two seconds in
 ```
 
+## Say where it comes from
+
+Add `info` to explain or credit the image or video. It shows in the
+bottom-right corner of the banner, and `info_link` makes it a link:
+
+```yaml
+banner:
+  info: "Sample video from Video.js"
+  info_link: https://videojs.com   # optional
+```
+
+A page with its own image or video never shows the `info` of the default
+banner in `_config.yml`, so a credit stays with its picture.
+
 ## Style it
 
 | Option             | What it does                                         | Default              |
@@ -61,6 +77,9 @@ banner:
 | `min_height`       | Smallest height, e.g. on small screens               | none                 |
 | `heading_style`    | CSS for the title                                    | none                 |
 | `subheading_style` | CSS for the subtitle                                 | none                 |
+| `info`             | Text that explains or credits the banner             | none                 |
+| `info_link`        | Link of the info text                                | none                 |
+| `info_style`       | CSS for the info text                                | none                 |
 
 The banner of this post uses:
 

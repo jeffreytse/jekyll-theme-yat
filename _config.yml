@@ -181,6 +181,9 @@ yat:
 #   min_height: null        # Banner minimum height
 #   heading_style: null     # Custom heading style (e.g. "font-weight: bold; text-decoration: underline")
 #   subheading_style: null  # Custom subheading style (e.g. color: gold)
+#   info: null              # Text to explain or credit the banner (e.g. "Photo by Jane on Unsplash")
+#   info_link: null         # Link of the info text
+#   info_style: null        # Custom info style (e.g. color: gold)
 
 # Excerpt settings
 # excerpt:
