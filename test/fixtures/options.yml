@@ -1,3 +1,6 @@
+# Address of the site, for links that need the full one
+url: https://example.com
+
 # Custom search options
 search:
   recent: 0

@@ -13,7 +13,8 @@ Gem::Specification.new do |spec|
   spec.metadata["plugin_type"] = "theme"
 
   spec.files         = `git ls-files -z`.split("\x0").select do |f|
-    f.match(%r!^(assets|_data|_layouts|_includes|_sass|LICENSE|README)!i)
+    # The videos are for the demo posts only
+    f.match(%r!^(assets|_data|_layouts|_includes|_sass|LICENSE|README)!i) && !f.start_with?("assets/videos/")
   end
 
   spec.add_development_dependency "bundler", ">= 1.6", "< 3.0"
