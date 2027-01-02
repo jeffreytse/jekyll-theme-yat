@@ -1,11 +1,13 @@
 $dark-background-color: #0e0e0e !default;
 $dark-text-color: #b0b0b0 !default;
+$dark-code-background-color: #1e1e20 !default;
 $dark-grey-color: #8f8f8f !default;
 
 html[data-theme="dark"]  {
   --link-color: #{readable-color($brand-color, $dark-background-color)};
   --footer-link-color: #{readable-color($brand-color, #000)};
   --grey-color: #{$dark-grey-color};
+  --badge-text-color: #{$dark-background-color};
 
   &[data-scroll-status='top'] {
     header.site-header-transparent {
@@ -35,6 +37,28 @@ html[data-theme="dark"]  {
     color: #c8c8c8;
     background-color: #454545;
   }
+
+  // Code blocks, in place of the light colors of highlight.js
+  pre,
+  pre > code,
+  .hljs {
+    color: #d4d4d4;
+    background-color: $dark-code-background-color;
+  }
+
+  .code-block > figcaption.code-title {
+    color: #ececec;
+    background-color: #2f2f32;
+  }
+
+  .hljs-comment { color: #9a9a9a; }
+  .hljs-type, .hljs-string, .hljs-number, .hljs-selector-id, .hljs-selector-class,
+  .hljs-quote, .hljs-template-tag, .hljs-deletion { color: #f0a58a; }
+  .hljs-title, .hljs-section { color: #f2c98a; }
+  .hljs-regexp, .hljs-symbol, .hljs-variable, .hljs-template-variable, .hljs-link,
+  .hljs-selector-attr, .hljs-selector-pseudo { color: #e59a9a; }
+  .hljs-literal, .hljs-built_in, .hljs-bullet, .hljs-code, .hljs-addition { color: #9fcf7f; }
+  .hljs-meta, .hljs-meta-string { color: #82bfe0; }
 
   blockquote {
     border-left: 4px solid #484848;
