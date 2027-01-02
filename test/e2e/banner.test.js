@@ -103,12 +103,15 @@ describe('banner info', () => {
 
 describe('banner sound button', () => {
   const SOUND_POST = '/jekyll/2015/01/01/welcome-to-jekyll.html';
+  let site;
+  before(async () => { site = await serve('default'); }); // the options site hides the button
+  after(() => site.close());
 
   it('turns the sound on and off, by mouse and keyboard', async () => {
     const page = await openPage(browser);
     await page.setRequestInterception(true); // no need for the real video
-    page.on('request', (req) => (req.url().startsWith(server.url) ? req.continue() : req.abort()));
-    await page.goto(server.url + SOUND_POST, { waitUntil: 'domcontentloaded' });
+    page.on('request', (req) => (req.url().startsWith(site.url) ? req.continue() : req.abort()));
+    await page.goto(site.url + SOUND_POST, { waitUntil: 'domcontentloaded' });
     await sleep(400);
     const state = () => page.evaluate(() => {
       const video = document.querySelector('.page-banner video');

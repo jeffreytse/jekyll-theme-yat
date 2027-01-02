@@ -48,6 +48,16 @@ describe('banner info', () => {
 describe('banner sound button', () => {
   const SOUND_POST = 'jekyll/2015/01/01/welcome-to-jekyll.html';
 
+  it('is there by default', () => {
+    assert.match(read('no-processor', PLAIN_POST), /class="page-banner-sound"/);
+  });
+
+  it('can be hidden with mute_button: false', () => {
+    const html = read('options', SOUND_POST);
+    assert.match(html, /<video[^>]*\smuted\b/);
+    assert.doesNotMatch(html, /page-banner-sound/);
+  });
+
   it('is there when the video has a volume', () => {
     const html = read('default', SOUND_POST);
     assert.match(html, /<button type="button" class="page-banner-sound" aria-label="Turn sound on"/);

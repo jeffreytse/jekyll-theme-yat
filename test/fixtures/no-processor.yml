@@ -3,3 +3,7 @@ jekyll-spaceship:
   processors:
     - table-processor
     - element-processor
+
+# Default banner with a video, and no other options
+banner:
+  video: /assets/banner.mp4

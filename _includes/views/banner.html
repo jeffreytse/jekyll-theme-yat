@@ -141,7 +141,7 @@
     {%- assign banner_info_link = banner_info_link | strip -%}
     <div class="page-banner-bottom">
     {%- assign sound_volume = banner_volume | times: 1.0 -%}
-    {%- if banner_video and sound_volume > 0 -%}
+    {%- if banner_video and banner_mute_button and sound_volume > 0 -%}
       <button type="button" class="page-banner-sound" aria-label="Turn sound on" title="Turn sound on" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path class="speaker" d="M3 9v6h4l5 5V4L7 9z"/>

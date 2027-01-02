@@ -13,3 +13,4 @@ banner:
   info: "Photo by Jane & John <3"
   info_link: /about.html
   info_style: "color: gold"
+  mute_button: false
