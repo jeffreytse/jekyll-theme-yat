@@ -596,14 +596,19 @@ html {
  * Page banner
  */
 .page-banner {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   position: relative;
   height: $banner-height;
+  min-height: min-content; // grow when the text needs more room
   background-color: $banner-background;
   transition: height 0.2s;
 
   .page-banner-img {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     overflow: hidden;
@@ -623,13 +628,31 @@ html {
     }
   }
 
+  // Share the space around the title, which keeps it in the middle
+  .page-banner-top,
+  .page-banner-bottom {
+    flex: 1 0 0;
+  }
+
+  .page-banner-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    position: relative;
+    margin: 0 60px; // in line with the header's content
+
+    @include media-query(1024px) {
+      margin: 0 20px;
+    }
+  }
+
   .wrapper {
-    height: 100%;
+    flex: none;
+    width: calc(100% - #{$spacing-unit * 2}); // without its padding
   }
 
   .page-banner-inner {
-    @include vertical-center(relative);
-
+    position: relative;
     color: $banner-text-color;
     padding: 10px 5px;
     text-shadow: 1px 1px 2px #33333355;
@@ -705,9 +728,52 @@ html {
     }
   }
 
+  .page-banner-info {
+    position: relative;
+    min-width: 0;
+    max-width: 60ch;
+    margin: 10px 0;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: $small-font-size;
+    color: $banner-text-color;
+    background-color: rgba(0, 0, 0, 0.6);
+    overflow-wrap: anywhere;
+  }
+
+  a.page-banner-info {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    // A light ring in a dark one, to show on any picture
+    &:focus-visible {
+      outline: 2px solid $banner-text-color;
+      outline-offset: -2px;
+      box-shadow: 0 0 0 2px #000;
+    }
+
+    // A larger area to tap, up to the margins
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -10px 0;
+    }
+  }
+
   @include media-query($on-palm) {
     height: divide($banner-height, 1.5);
   }
+}
+
+
+// Room for the header, which lies over the banner
+html[data-header-transparent] .page-banner .page-banner-top {
+  min-height: $header-height;
 }
 
 

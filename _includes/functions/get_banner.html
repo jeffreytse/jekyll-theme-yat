@@ -62,6 +62,30 @@
 {%- include functions.html func='get_value' default=0 -%}
 {% assign banner_start_at = return %}
 
+{%- include functions.html func='log' level='debug' msg='Get banner_info_style value' -%}
+{% assign name = 'banner.info_style' %}
+{%- include functions.html func='get_value' -%}
+{% assign banner_info_style = return %}
+
+{%- comment -%}
+  The info describes one image or video, so a banner with its own media must
+  not inherit the info of another one (e.g. the site's default banner).
+{%- endcomment -%}
+{%- if banner.first == nil or banner.image or banner.video or banner.info -%}
+  {% assign banner_info = banner.info %}
+  {% assign banner_info_link = banner.info_link %}
+{%- else -%}
+  {%- include functions.html func='log' level='debug' msg='Get banner_info value' -%}
+  {% assign name = 'banner.info' %}
+  {%- include functions.html func='get_value' -%}
+  {% assign banner_info = return %}
+
+  {%- include functions.html func='log' level='debug' msg='Get banner_info_link value' -%}
+  {% assign name = 'banner.info_link' %}
+  {%- include functions.html func='get_value' -%}
+  {% assign banner_info_link = return %}
+{%- endif -%}
+
 {% if banner_image or banner_video %}
   {% assign has_banner = true %}
 {% endif %}

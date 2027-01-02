@@ -6,3 +6,10 @@ search:
 # Custom photo previewer options
 photo_previewer:
   bgOpacity: 0.5
+
+# Default banner with an info text
+banner:
+  image: /assets/images/banners/home.jpeg
+  info: "Photo by Jane & John <3"
+  info_link: /about.html
+  info_style: "color: gold"
