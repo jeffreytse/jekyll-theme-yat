@@ -639,10 +639,10 @@ html {
     align-items: flex-end;
     justify-content: flex-end;
     position: relative;
-    margin: 0 60px; // in line with the header's content
+    margin: 0 20px;
 
-    @include media-query(1024px) {
-      margin: 0 20px;
+    @include media-query($on-palm) {
+      margin: 0 10px;
     }
   }
 
@@ -732,22 +732,27 @@ html {
     position: relative;
     min-width: 0;
     max-width: 60ch;
-    margin: 10px 0;
+    margin: 10px 0 20px;
     padding: 3px 10px;
     border-radius: 4px;
     font-size: $small-font-size;
     color: $banner-text-color;
     background-color: rgba(0, 0, 0, 0.6);
     overflow-wrap: anywhere;
+
+    @include media-query($on-palm) {
+      margin-bottom: 10px;
+    }
   }
 
   a.page-banner-info {
     text-decoration: underline;
     text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
     text-underline-offset: 2px;
 
     &:hover {
-      text-decoration-thickness: 2px;
+      text-decoration-color: currentColor;
     }
 
     // A light ring in a dark one, to show on any picture
@@ -757,11 +762,33 @@ html {
       box-shadow: 0 0 0 2px #000;
     }
 
-    // A larger area to tap, up to the margins
-    &::after {
+    // A larger area to tap
+    &::before {
       content: "";
       position: absolute;
       inset: -10px 0;
+    }
+
+    // Links to other sites: an arrow instead of the underline
+    &[href*="//"] {
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &::after {
+        $arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
+
+        content: "";
+        display: inline-block;
+        width: 0.7em;
+        height: 0.7em;
+        margin-left: 0.4em;
+        background-color: currentColor;
+        -webkit-mask: $arrow center / contain no-repeat;
+        mask: $arrow center / contain no-repeat;
+      }
     }
   }
 

@@ -19,7 +19,7 @@ after(async () => {
 });
 
 describe('banner info', () => {
-  for (const [name, width, height] of [['desktop', 1280, 800], ['phone', 375, 700]]) {
+  for (const [name, width, height, gap] of [['desktop', 1280, 800, 20], ['phone', 375, 700, 10]]) {
     it(`sits in the banner's corner, clear of the title, on a ${name}`, async () => {
       const page = await openPage(browser);
       await page.setViewport({ width, height });
@@ -31,7 +31,6 @@ describe('banner info', () => {
       });
       const banner = await box('.page-banner');
       const info = await box('.page-banner-info');
-      const header = await box('.site-header > .wrapper');
       const title = await box('.page-banner-inner > :first-child');
       const clickable = await page.$eval('.page-banner-info', (el) => {
         const r = el.getBoundingClientRect();
@@ -43,13 +42,29 @@ describe('banner info', () => {
       await closePage(page);
 
       assert.ok(info.left >= banner.left && info.top >= banner.top, 'inside, top left');
-      assert.ok(Math.abs(header.right - info.right) < 1, "in line with the header's content");
-      assert.ok(Math.abs(banner.bottom - info.bottom - 10) < 1, 'near the bottom edge');
+      assert.ok(Math.abs(banner.right - info.right - gap) < 1, 'near the right edge');
+      assert.ok(Math.abs(banner.bottom - info.bottom - gap) < 1, 'near the bottom edge');
       assert.ok(info.top >= title.bottom, 'below the title');
       assert.ok(clickable, 'easy to tap');
       assert.equal(underline, 'underline', 'looks like a link');
     });
   }
+
+  it('marks a link to another site with an arrow instead of an underline', async () => {
+    const page = await openPage(browser);
+    await page.goto(server.url + PLAIN_POST, { waitUntil: 'domcontentloaded' });
+    const look = () => page.$eval('.page-banner-info', (el) => ({
+      line: getComputedStyle(el).textDecorationLine,
+      arrow: getComputedStyle(el, '::after').content !== 'none',
+    }));
+    const inside = await look();
+    await page.$eval('.page-banner-info', (el) => { el.href = 'https://example.com/photo'; });
+    const outside = await look();
+    await closePage(page);
+
+    assert.deepEqual(inside, { line: 'underline', arrow: false });
+    assert.deepEqual(outside, { line: 'none', arrow: true });
+  });
 
   const SMALL = [['small phone', 320, 568], ['phone on its side', 740, 360], ['screen at 400% zoom', 320, 256]];
   for (const [name, width, height] of SMALL) {
